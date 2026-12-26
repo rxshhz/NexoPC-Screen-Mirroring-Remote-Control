@@ -1,0 +1,138 @@
+﻿NEXOPC - ESPELHAMENTO E CONTROLE REMOTO
+=======================================
+(English version below)
+
+Controle o seu PC com Windows pelo celular: música, volume, mouse, teclado,
+tela e som. O celular usa só o navegador, sem instalar nada e sem cadastro.
+Funciona no iPhone e no Android.
+
+
+O QUE VOCÊ PRECISA
+------------------
+- PC com Windows 10 ou 11.
+- Celular no mesmo Wi-Fi do PC.
+- Para a aba YT Music: Chrome ou Edge no PC.
+
+
+COMO INSTALAR
+-------------
+1. Baixe o NexoPC-Setup.exe em:
+   https://github.com/rxshhz/NexoPC/releases/latest
+2. Abra o arquivo. Se aparecer "O Windows protegeu o computador", clique em
+   "Mais informações" e em "Executar assim mesmo". O aviso aparece porque o
+   programa não tem assinatura digital paga.
+3. Escolha Português ou English e clique em Próximo.
+4. Deixe ligada a opção do Firewall do Windows e clique em Instalar.
+
+
+COMO CONECTAR O CELULAR
+-----------------------
+1. Abra o NexoPC no PC, na aba Conectar.
+2. Aponte a câmera do celular para o QR Code "No Wi-Fi de casa".
+3. Toque no link que aparecer. Se a página pedir um código, digite os 6
+   números mostrados na mesma aba.
+4. Para criar um ícone no celular:
+   - iPhone (Safari): Compartilhar > Adicionar à Tela de Início.
+   - Android (Chrome): menu de três pontos > Adicionar à tela inicial.
+
+
+YOUTUBE MUSIC (OPCIONAL)
+------------------------
+1. No Chrome, abra chrome://extensions (no Edge, edge://extensions).
+2. Ligue o "Modo do desenvolvedor".
+3. Clique em "Carregar sem compactação" e escolha a pasta extensao-ytmusic.
+   Para achá-la: janela do NexoPC > Como usar > Abrir pasta da extensão.
+4. Abra music.youtube.com no mesmo navegador e entre na sua conta.
+
+
+SE NÃO FUNCIONAR
+----------------
+- A página não abre: confira se o celular e o PC estão no mesmo Wi-Fi e se o
+  NexoPC está aberto, perto do relógio do Windows.
+- Parou de abrir depois de alguns dias: leia o QR Code de novo.
+- "Extensão desconectada": confira se ela está ativada e aperte F5 na página
+  do YouTube Music.
+- O manual completo está na janela do NexoPC: Como usar > Abrir manual completo.
+
+
+SEGURANÇA
+---------
+- Use só em redes de confiança. Na rede local a conexão não é criptografada:
+  não digite senhas pelo celular.
+- Não mostre o QR Code a ninguém: ele dá acesso ao seu PC.
+- Perdeu um celular? Janela do NexoPC > Preferências > Desconectar todos.
+
+
+Página do projeto: https://github.com/rxshhz/NexoPC
+Licença: MIT. Projeto independente, sem vínculo com Google, YouTube, Apple
+ou Samsung.
+
+
+
+NEXOPC - SCREEN MIRRORING & REMOTE CONTROL
+==========================================
+
+Control your Windows PC from your phone: music, volume, mouse, keyboard,
+screen and sound. The phone only needs its browser: nothing to install, no
+account. Works on iPhone and Android.
+
+
+WHAT YOU NEED
+-------------
+- A PC with Windows 10 or 11.
+- A phone on the same Wi-Fi as the PC.
+- For the YT Music tab: Chrome or Edge on the PC.
+
+
+INSTALL
+-------
+1. Download NexoPC-Setup.exe from:
+   https://github.com/rxshhz/NexoPC/releases/latest
+2. Open the file. If "Windows protected your PC" appears, click "More info"
+   and "Run anyway". It appears because the program has no paid digital
+   signature.
+3. Choose English or Português and click Next.
+4. Keep the Windows Firewall option on and click Install.
+
+
+CONNECT YOUR PHONE
+------------------
+1. Open NexoPC on the PC, on the Connect tab.
+2. Point your phone camera at the "On your home Wi-Fi" QR Code.
+3. Tap the link that appears. If the page asks for a code, enter the 6
+   digits shown on the same tab.
+4. To create an icon on the phone:
+   - iPhone (Safari): Share > Add to Home Screen.
+   - Android (Chrome): three-dot menu > Add to Home screen.
+
+
+YOUTUBE MUSIC (OPTIONAL)
+------------------------
+1. In Chrome, open chrome://extensions (in Edge, edge://extensions).
+2. Turn on "Developer mode".
+3. Click "Load unpacked" and choose the extensao-ytmusic folder.
+   To find it: NexoPC window > How to use > Open extension folder.
+4. Open music.youtube.com in the same browser and sign in.
+
+
+IF IT DOES NOT WORK
+-------------------
+- The page does not open: check that the phone and the PC are on the same
+  Wi-Fi and that NexoPC is running, near the Windows clock.
+- It stopped opening after a few days: scan the QR Code again.
+- "Extension disconnected": check that it is on and press F5 on the YouTube
+  Music page.
+- The full manual is in the NexoPC window: How to use > Open full manual.
+
+
+SECURITY
+--------
+- Use it only on networks you trust. Local traffic is not encrypted: do not
+  type passwords from the phone.
+- Do not show the QR Code to anyone: it gives access to your PC.
+- Lost a phone? NexoPC window > Preferences > Disconnect all.
+
+
+Project page: https://github.com/rxshhz/NexoPC
+License: MIT. Independent project, not affiliated with Google, YouTube,
+Apple or Samsung.
