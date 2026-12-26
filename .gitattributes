@@ -1,0 +1,7 @@
+# O projeto mistura CRLF e LF, e alguns arquivos têm BOM. O Git guarda e devolve cada arquivo
+# exatamente como está, sem converter fim de linha (o .sh precisa de LF; o .ps1, do BOM).
+* -text
+*.cs  diff=csharp whitespace=cr-at-eol
+*.ps1 whitespace=cr-at-eol
+*.png binary
+*.webp binary

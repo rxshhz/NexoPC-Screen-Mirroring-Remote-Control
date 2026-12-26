@@ -1,0 +1,56 @@
+(English instructions: see the end of this file.)
+
+NEXOPC — EXTENSÃO DO YOUTUBE MUSIC
+==================================
+
+Esta extensão liga o YouTube Music aberto no Chrome ou no Edge deste PC ao NexoPC,
+para você buscar, ver o Início, a Biblioteca e a Fila e escolher o que tocar pelo celular
+(aba "YT Music"). No celular não se instala nada.
+
+INSTALAR (uma vez só)
+---------------------
+1. Instale e abra o NexoPC neste PC.
+2. No Chrome, abra:  chrome://extensions       No Edge, abra:  edge://extensions
+3. Ligue o "Modo do desenvolvedor" (no Chrome, no canto superior direito; no Edge, à esquerda).
+4. Clique em "Carregar sem compactação" (no Edge, "Carregar sem pacote").
+5. Escolha a pasta em que está este arquivo: "extensao-ytmusic".
+   Para achá-la: janela do NexoPC > Como usar > "Abrir pasta da extensão".
+6. Pronto: aparece "NexoPC — YouTube Music" na lista. Deixe-a ativada.
+   Não mova nem apague a pasta: o navegador lê a extensão dela.
+
+DEPOIS
+------
+- Abra o YouTube Music no PC, NO MESMO NAVEGADOR, e entre na sua conta. Pelo celular também
+  dá para abrir: aba "YT Music" > "Abrir no PC".
+- No celular, aba "YT Music": Buscar, Início, Biblioteca e Fila. A música toca no PC.
+- Se o YouTube Music já estava aberto antes de instalar, recarregue a página dele (F5).
+
+SEGURANÇA
+---------
+- A extensão só funciona em music.youtube.com e só conversa com o NexoPC deste
+  PC (127.0.0.1), usando a senha do arquivo config.js. Essa senha é criada pelo Player
+  Remoto e é diferente em cada PC. Não compartilhe esse arquivo.
+- Seu login do Google não sai do navegador: a extensão usa a sessão que já está aberta lá.
+
+SE PARAR DE FUNCIONAR
+---------------------
+- Veja a aba "Log" no celular (conexões e erros da extensão aparecem lá).
+- Depois de atualizar o NexoPC: na página de extensões, clique no ícone de recarregar
+  dela e depois recarregue o YouTube Music (F5).
+- Erro no arquivo config.js: feche e abra o NexoPC. Se continuar, instale-o de novo.
+- O YouTube Music não tem uma forma oficial de controle: se o Google mudar o site, a
+  extensão pode precisar de uma versão nova (arquivo page.js).
+
+
+NEXOPC — YOUTUBE MUSIC EXTENSION (ENGLISH)
+==========================================
+1. Install and open NexoPC on this PC.
+2. In Chrome, open:  chrome://extensions       In Edge, open:  edge://extensions
+3. Turn on "Developer mode".
+4. Click "Load unpacked" and choose the folder that contains this file: "extensao-ytmusic".
+   To find it: NexoPC window > How to use > "Open extension folder".
+5. "NexoPC — YouTube Music" appears in the list. Keep it on, and do not move or delete the folder.
+6. Open music.youtube.com IN THE SAME BROWSER and sign in. If it was already open, reload it (F5).
+
+After updating NexoPC, reload the extension on the extensions page, then reload YouTube Music (F5).
+The config.js file holds this PC's extension password. Do not share it.

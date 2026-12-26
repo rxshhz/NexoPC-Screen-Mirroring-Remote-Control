@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>Manual do NexoPC</title>
+<style>
+  :root {
+    --bg: #0d1116; --card: #171d25; --card2: #212934; --line: #2b3542; --text: #f1f4f8; --muted: #a3adba;
+    --accent: #6fb0ff; --accent2: #2776dc; --ok: #4cd98c; --warn: #ffc061; --warnbg: #2a2213;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f1f4f9; --card: #ffffff; --card2: #e8eef7; --line: #d5dde8; --text: #17202b; --muted: #55606e;
+      --accent: #1a63bf; --accent2: #2776dc; --ok: #157a45; --warn: #8a5300; --warnbg: #fff4df;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 16px; -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif; }
+  .page { max-width: 1120px; margin: 0 auto; padding: calc(24px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) 60px calc(20px + env(safe-area-inset-left)); }
+  .cols { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 36px; align-items: start; }
+  header { margin: 12px 0 28px; }
+  h1 { font-size: 34px; line-height: 1.2; margin: 0 0 8px; }
+  h2 { font-size: 25px; line-height: 1.25; margin: 0 0 12px; }
+  h3 { font-size: 18px; margin: 26px 0 6px; }
+  p, ul, ol { margin: 0 0 14px; }
+  ul, ol { padding-left: 24px; }
+  li { margin-bottom: 7px; }
+  .lead { color: var(--muted); font-size: 19px; margin: 0; max-width: 44em; }
+  a { color: var(--accent); }
+  nav { position: sticky; top: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 12px; max-height: calc(100vh - 32px); overflow: auto; }
+  nav b { display: block; padding: 0 10px 6px; }
+  nav ol { list-style: none; margin: 0; padding: 0; }
+  nav li { margin: 0; }
+  nav a { display: block; padding: 6px 10px; border-radius: 9px; text-decoration: none; color: var(--text); font-size: 15px; line-height: 1.35; }
+  nav a:hover { background: var(--card2); }
+  a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 26px 28px; margin-bottom: 20px; }
+  section > :last-child { margin-bottom: 0; }
+  figure { margin: 18px 0; }
+  figure svg { display: block; width: 100%; height: auto; max-width: 620px; margin: 0 auto; }
+  figcaption { text-align: center; color: var(--muted); font-size: 15px; margin-top: 8px; }
+  code, kbd { background: var(--card2); border-radius: 6px; padding: 2px 7px; font: 15px Consolas, Menlo, monospace; overflow-wrap: anywhere; }
+  .note, .warn { border-left: 4px solid var(--accent2); background: var(--card2); border-radius: 10px; padding: 12px 16px; margin: 0 0 14px; }
+  .warn { border-color: var(--warn); background: var(--warnbg); }
+  .steps { list-style: none; padding: 0; counter-reset: s; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 46px; margin-bottom: 13px; min-height: 32px; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: -1px; width: 31px; height: 31px; border-radius: 50%; background: var(--accent2); color: #fff; font-weight: 600; text-align: center; line-height: 31px; font-size: 16px; }
+  .table { overflow-x: auto; margin-bottom: 14px; }
+  table { border-collapse: collapse; width: 100%; font-size: 16px; }
+  th, td { text-align: left; vertical-align: top; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 600; font-size: 15px; }
+  details { border-top: 1px solid var(--line); padding: 12px 0; }
+  details:last-of-type { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; font-weight: 600; }
+  details > :nth-child(2) { margin-top: 10px; }
+  .s-box { fill: var(--card2); stroke: var(--line); stroke-width: 2; }
+  .s-scr { fill: var(--bg); stroke: var(--line); stroke-width: 2; }
+  .s-acc { fill: var(--accent2); }
+  .s-line { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .s-dash { fill: none; stroke: var(--accent); stroke-width: 3; stroke-dasharray: 2 9; stroke-linecap: round; }
+  .s-t { fill: var(--text); font: 600 16px "Segoe UI", -apple-system, Roboto, sans-serif; text-anchor: middle; }
+  .s-m { fill: var(--muted); font: 14px "Segoe UI", -apple-system, Roboto, sans-serif; text-anchor: middle; }
+  .top { display: none; }
+  .langs { display: flex; justify-content: flex-end; gap: 6px; max-width: 1120px; margin: 0 auto; padding: calc(14px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) 0 20px; }
+  .langs button { min-height: 44px; padding: 8px 18px; border: 1px solid var(--line); border-radius: 22px; background: var(--card); color: var(--text); font: inherit; font-size: 16px; cursor: pointer; }
+  .langs button:hover { background: var(--card2); }
+  .langs button[aria-pressed="true"] { background: var(--accent2); border-color: var(--accent2); color: #fff; font-weight: 600; }
+  .langs button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .langs + .page, .langs + .page + .page { padding-top: 8px; }
+  html[lang="en"] .page.pt, html:not([lang="en"]) .page.en { display: none; }
+  @media (max-width: 860px) {
+    .cols { display: block; }
+    nav { position: static; max-height: none; margin-bottom: 20px; }
+    section { padding: 20px 18px; }
+    h1 { font-size: 28px; } h2 { font-size: 22px; }
+    .top { display: block; text-align: center; padding: 10px; }
+  }
+  @media print {
+    .langs { display: none; }
+    :root { --bg: #fff; --card: #fff; --card2: #eef2f7; --line: #c5ccd6; --text: #000; --muted: #444; --accent: #1a63bf; --warn: #8a5300; --warnbg: #fff; }
+    body { font-size: 11pt; }
+    .cols { display: block; }
+    nav { position: static; max-height: none; }
+    nav ol { columns: 2; }
+    section { border: 0; padding: 0; margin-bottom: 22px; }
+    h2, h3, summary { break-after: avoid; }
+    figure, .steps > li, tr, .note, .warn { break-inside: avoid; }
+    .s-acc, .steps > li::before { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .top { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="langs" role="group" aria-label="Idioma / Language">
+  <button type="button" data-lang="pt-BR" lang="pt-BR" aria-pressed="true">Português</button>
+  <button type="button" data-lang="en" lang="en" aria-pressed="false">English</button>
+</div>
+<div class="page pt" lang="pt-BR" id="inicio">
+<header>
+  <h1>Manual do NexoPC</h1>
+  <p class="lead">Controle a música, o volume, o mouse, o teclado e a tela do seu PC com Windows usando o celular. Comece por aqui: em poucos minutos está tudo funcionando.</p>
+</header>
+<div class="cols">
+<nav aria-label="Índice">
+  <b>Neste manual</b>
+  <ol>
+    <li><a href="#como-funciona">O que é e como funciona</a></li>
+    <li><a href="#instalar">Instalar no Windows</a></li>
+    <li><a href="#conectar">Conectar o celular</a></li>
+    <li><a href="#tela-inicial">Pôr na tela inicial</a></li>
+    <li><a href="#player">Aba Player</a></li>
+    <li><a href="#desligar">Desligar o PC ou o monitor</a></li>
+    <li><a href="#yt-music">Aba YT Music</a></li>
+    <li><a href="#extensao">Instalar a extensão</a></li>
+    <li><a href="#tela">Aba Tela</a></li>
+    <li><a href="#audio">Ouvir o PC no celular</a></li>
+    <li><a href="#mouse">Aba Mouse e Teclado</a></li>
+    <li><a href="#log">Aba Log</a></li>
+    <li><a href="#fora">Usar fora de casa</a></li>
+    <li><a href="#janela">A janela do PC</a></li>
+    <li><a href="#seguranca">Segurança</a></li>
+    <li><a href="#problemas">Problemas comuns</a></li>
+    <li><a href="#desinstalar">Desinstalar</a></li>
+  </ol>
+</nav>
+<main>
+
+<section id="como-funciona">
+  <h2>O que é e como funciona</h2>
+  <p>O NexoPC é um programa que fica aberto no PC. O celular não precisa instalar nada: ele abre, no navegador, uma página que <b>o seu próprio PC</b> entrega.</p>
+  <figure>
+    <svg viewBox="0 0 620 220" role="img" aria-label="O celular conversa com o PC pelo Wi-Fi de casa">
+      <rect class="s-box" x="30" y="30" width="200" height="126" rx="12"/><rect class="s-scr" x="42" y="42" width="176" height="102" rx="6"/>
+      <circle class="s-acc" cx="130" cy="93" r="28"/><path d="M122 78v30l25-15z" fill="#fff"/>
+      <path class="s-line" d="M95 172h70M130 156v16"/>
+      <rect class="s-box" x="478" y="20" width="84" height="152" rx="16"/><rect class="s-scr" x="486" y="34" width="68" height="124" rx="7"/>
+      <rect class="s-acc" x="495" y="46" width="50" height="8" rx="4"/><rect class="s-acc" x="495" y="62" width="34" height="8" rx="4"/>
+      <circle class="s-acc" cx="520" cy="112" r="17"/><path d="M515 103v18l15-9z" fill="#fff"/>
+      <path class="s-dash" d="M250 108h210"/>
+      <path class="s-line" d="M325 72a42 42 0 0 1 60 0M337 84a25 25 0 0 1 36 0"/><circle class="s-acc" cx="355" cy="94" r="4"/>
+      <text class="s-t" x="130" y="204">Seu PC</text><text class="s-t" x="520" y="204">Seu celular</text><text class="s-m" x="355" y="136">Wi-Fi de casa</text>
+    </svg>
+    <figcaption>O PC atende, o celular comanda. Os dois conversam direto pela sua rede.</figcaption>
+  </figure>
+  <ul>
+    <li><b>Em casa, os comandos, a tela e o som não passam pela internet</b> nem por servidor de terceiros. Não há cadastro.</li>
+    <li>O PC precisa estar ligado, sem estar suspenso, e com o NexoPC aberto.</li>
+    <li>Celular e PC precisam estar na mesma rede. Fora de casa, <a href="#fora">há um jeito com o Tailscale</a>.</li>
+  </ul>
+  <p class="note"><b>O que usa a internet:</b> as capas de algumas músicas. Para achar uma capa mais nítida, o PC pesquisa o título e o artista do que está tocando no catálogo público da Apple (iTunes). As capas do YouTube e da Apple são baixadas direto pelo celular. O YouTube Music, claro, também precisa de internet.</p>
+</section>
+
+<section id="instalar">
+  <h2>Instalar no Windows</h2>
+  <ol class="steps">
+    <li>Abra o arquivo <b>NexoPC-Setup.exe</b>.</li>
+    <li>O Windows pode mostrar a tela azul <b>“O Windows protegeu o computador”</b>. Ela aparece porque o programa não tem uma assinatura digital paga. Se você baixou o arquivo da página oficial do projeto, clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>. Se ele veio de outro lugar, não abra.</li>
+    <li>O Windows pergunta se permite alterações no dispositivo. Clique em <b>Sim</b>: a instalação precisa disso para copiar o programa e liberar o firewall.</li>
+    <li>Na primeira tela dá para escolher <b>Português</b> ou <b>English</b>. Clique em <b>Próximo</b> até a etapa <b>Opções</b>:
+      <ul>
+        <li><b>Permitir conexão do celular (Firewall do Windows)</b>: deixe ligado. Sem isso, o celular normalmente não consegue conectar. A liberação vale só para a rede local e o Tailscale.</li>
+        <li><b>Iniciar junto com o Windows</b>: o PC fica pronto assim que você entra.</li>
+        <li><b>Criar atalho na área de trabalho</b>: se quiser.</li>
+      </ul>
+    </li>
+    <li>Clique em <b>Instalar</b> e depois em <b>Concluir</b>. A janela do NexoPC se abre.</li>
+  </ol>
+  <p class="note">Fechar a janela não fecha o programa. Ele continua no ícone azul perto do relógio do Windows (às vezes escondido na setinha <b>^</b>). Dois cliques no ícone abrem a janela de novo.</p>
+</section>
+
+<section id="conectar">
+  <h2>Conectar o celular</h2>
+  <ol class="steps">
+    <li>Conecte o celular ao <b>mesmo Wi-Fi</b> do PC. Pode ser que o PC use cabo: tudo bem, desde que seja o mesmo roteador.</li>
+    <li>No PC, abra a janela do NexoPC na aba <b>Conectar</b>.</li>
+    <li>Aponte a câmera do celular para o QR Code <b>No Wi-Fi de casa</b>. O QR Code <b>Fora de casa</b> é só para quem usa o Tailscale.</li>
+    <li>Toque no endereço que aparece. No <b>iPhone</b>, ele abre no Safari. No <b>Android</b>, abre no Chrome ou no navegador do aparelho. Se a câmera do Android não ler o código, use o Google Lens.</li>
+  </ol>
+  <p>Cada celular é liberado uma vez só: o QR Code já leva a chave do seu PC. Não publique nem envie fotos dele.</p>
+  <p>Também dá para digitar no navegador o endereço que aparece embaixo do código. Ele se parece com <code>http://192.168.0.10:8765</code> (o seu será outro). Digite com <code>http://</code> e não <code>https://</code>. Nesse caso, a página pede o <b>código de 6 números</b> que está na mesma aba e muda depois de usado.</p>
+  <p>Quando conecta, o ponto no alto da página fica verde. O navegador pode escrever “Não seguro” ao lado do endereço: <a href="#seguranca">veja o que isso significa</a>.</p>
+</section>
+
+<section id="tela-inicial">
+  <h2>Pôr na tela inicial do celular</h2>
+  <p>Assim o NexoPC abre com um toque, como um aplicativo.</p>
+  <h3>iPhone (Safari)</h3>
+  <ol>
+    <li>Com a página aberta no Safari, toque em <b>Compartilhar</b> (o quadrado com uma seta para cima). Em alguns iPhones ele fica dentro do botão <b>…</b>.</li>
+    <li>Role e toque em <b>Adicionar à Tela de Início</b>.</li>
+    <li>Toque em <b>Adicionar</b>.</li>
+  </ol>
+  <h3>Android (Chrome)</h3>
+  <ol>
+    <li>Com a página aberta, toque no menu <b>⋮</b>.</li>
+    <li>Toque em <b>Adicionar à tela inicial</b> e confirme.</li>
+  </ol>
+  <p>No Samsung Internet, a opção fica no menu <b>≡</b>. Os nomes podem mudar um pouco conforme a versão.</p>
+  <p class="note">O ícone guarda o endereço do PC. Se o endereço mudar, o ícone deixa de abrir: <a href="#ip-mudou">veja como resolver</a>.</p>
+</section>
+
+<section id="player">
+  <h2>Aba Player</h2>
+  <ul>
+    <li><b>Volume do Windows</b>: arraste a barra ou use os botões de diminuir, mudo e aumentar. É o volume geral do PC.</li>
+    <li><b>Tocando agora</b>: mostra capa, título e tempo do que toca no PC, seja no Spotify, no navegador ou em outro programa que informe a música ao Windows. Os botões são anterior, tocar/pausar e próxima.</li>
+    <li><b>Toque no cartão da música</b> para abrir o player em tela cheia. Nele você também avança a música pela barra de tempo e ajusta o volume. Quando a música é do YouTube Music, pode aparecer o coração de curtir.</li>
+    <li><b>Abrir YouTube Music no PC</b> aparece quando nada está tocando.</li>
+  </ul>
+</section>
+
+<section id="desligar">
+  <h2>Desligar o PC ou o monitor</h2>
+  <p>Os botões ficam na aba <b>Player</b>.</p>
+  <h3>Desligar o PC</h3>
+  <p>Toque em <b>Desligar o PC</b> e confirme em <b>Desligar</b>. Começa uma contagem regressiva e, até ela acabar, dá para desistir em <b>Cancelar desligamento</b>.</p>
+  <p class="warn"><b>Salve seus arquivos antes.</b> No fim da contagem, os programas abertos são fechados sem salvar.</p>
+  <h3>Escolher o tempo da contagem</h3>
+  <p>O normal são 10 segundos. Para mudar, abra a janela do NexoPC no PC, vá em <b>Preferências</b> e use <b>−</b> e <b>+</b> na linha <b>Permitir desligar o PC pelo celular</b>. Vai de 5 segundos a 1 hora. Com um tempo maior, serve como um “desligar daqui a pouco”: peça o desligamento, por exemplo, meia hora antes de dormir. O novo tempo vale para o próximo desligamento, não para um que já está contando.</p>
+  <h3>Desligar o monitor</h3>
+  <p>Só a tela apaga: o PC continua ligado e a música continua tocando. O monitor volta sozinho ao mexer no mouse ou no teclado, inclusive pelo celular.</p>
+</section>
+
+<section id="yt-music">
+  <h2>Aba YT Music</h2>
+  <p>Escolha músicas do YouTube Music no celular e elas <b>tocam no PC</b>. Esta aba é opcional e precisa da <a href="#extensao">extensão no navegador do PC</a>.</p>
+  <div class="table"><table>
+    <tr><th>Parte</th><th>Para que serve</th></tr>
+    <tr><td><b>Buscar</b></td><td>Procura músicas, artistas, álbuns e playlists.</td></tr>
+    <tr><td><b>Início</b></td><td>As sugestões da sua conta, como no site.</td></tr>
+    <tr><td><b>Biblioteca</b></td><td>As suas playlists e o que você salvou. Precisa estar com a conta aberta no PC.</td></tr>
+    <tr><td><b>Fila</b></td><td>O que vem a seguir. Toque em uma música para pular até ela.</td></tr>
+  </table></div>
+  <p>No menu de cada música há <b>Tocar agora</b>, <b>Curtir</b>, <b>Tocar a seguir</b> e <b>Adicionar à fila</b>. Se o YouTube Music estiver fechado, toque em <b>Abrir no PC</b> e espere alguns segundos.</p>
+</section>
+
+<section id="extensao">
+  <h2>Instalar a extensão do YouTube Music</h2>
+  <p>A extensão liga a página do YouTube Music, aberta no PC, ao NexoPC. Ela funciona no <b>Google Chrome</b> e no <b>Microsoft Edge</b> do PC. Não funciona no Firefox. No celular não se instala nada.</p>
+  <h3>Antes: ache a pasta da extensão</h3>
+  <p>Na janela do NexoPC no PC, abra a aba <b>Como usar</b> e clique em <b>Abrir pasta da extensão</b>. O nome da pasta é <code>extensao-ytmusic</code>. Na instalação normal, o caminho é:</p>
+  <p><code>C:\Program Files\NexoPC\extensao-ytmusic</code></p>
+  <h3>No Google Chrome</h3>
+  <ol class="steps">
+    <li>Digite <code>chrome://extensions</code> na barra de endereço e tecle Enter.</li>
+    <li>Ligue o <b>Modo do desenvolvedor</b>, no canto superior direito.</li>
+    <li>Clique em <b>Carregar sem compactação</b>.</li>
+    <li>Escolha a pasta <code>extensao-ytmusic</code> (a pasta inteira, sem entrar nela) e clique em <b>Selecionar pasta</b>.</li>
+    <li>Confira se <b>NexoPC — YouTube Music</b> apareceu na lista e está ativada.</li>
+    <li>Abra <code>music.youtube.com</code> e entre na sua conta. Se a página já estava aberta, recarregue com <kbd>F5</kbd>.</li>
+  </ol>
+  <h3>No Microsoft Edge</h3>
+  <ol class="steps">
+    <li>Digite <code>edge://extensions</code> na barra de endereço e tecle Enter.</li>
+    <li>Ligue o <b>Modo de desenvolvedor</b>, no menu do lado esquerdo.</li>
+    <li>Clique em <b>Carregar sem pacote</b>. Em algumas versões o nome é “Carregar descompactada”.</li>
+    <li>Escolha a pasta <code>extensao-ytmusic</code> e confirme.</li>
+    <li>Abra <code>music.youtube.com</code>, entre na sua conta e, se a página já estava aberta, tecle <kbd>F5</kbd>.</li>
+  </ol>
+  <p>Pronto: no celular, a aba <b>YT Music</b> deve mostrar <b>Conectado ao YouTube Music</b>.</p>
+  <p class="note"><b>Não apague nem mova a pasta</b> depois: o navegador lê a extensão dali. Ele também pode avisar que há extensões em modo de desenvolvedor. O aviso é normal para uma extensão que não vem da loja.</p>
+  <h3>O que ela faz com a sua conta</h3>
+  <ul>
+    <li><b>Faz:</b> usa a conta que já está aberta no navegador para buscar, mostrar suas playlists, tocar, mexer na fila e curtir quando você pede. O que tocar e curtir vale na sua conta, como se você usasse o site.</li>
+    <li><b>Não faz:</b> não pede, não vê e não envia sua senha do Google. O login não sai do navegador. Ela só funciona em <code>music.youtube.com</code> e só conversa com o NexoPC do mesmo PC.</li>
+  </ul>
+  <p>O arquivo <code>config.js</code>, dentro da pasta, guarda uma senha criada só para o seu PC. Não envie esse arquivo a ninguém.</p>
+  <p><b>Ao atualizar o NexoPC</b>, volte à página de extensões, clique no botão de recarregar da extensão e tecle <kbd>F5</kbd> no YouTube Music.</p>
+</section>
+
+<section id="tela">
+  <h2>Aba Tela</h2>
+  <p>Mostra a tela do PC no celular e deixa você mexer nela. Toque em <b>Iniciar transmissão</b>. Com mais de um monitor, aparece aquele em que está o ponteiro do mouse.</p>
+  <div class="table"><table>
+    <tr><th>Controle</th><th>O que faz</th></tr>
+    <tr><td><b>1×, 2×, 3×</b></td><td>Aproxima a imagem em volta do ponteiro do mouse.</td></tr>
+    <tr><td><b>Touchpad</b></td><td>O dedo empurra o ponteiro, como no touchpad de um notebook.</td></tr>
+    <tr><td><b>Toque direto</b></td><td>O clique acontece exatamente onde você toca.</td></tr>
+    <tr><td><b>Alta · 60</b></td><td>Imagem mais nítida e fluida. Gasta bastante: use no Wi-Fi.</td></tr>
+    <tr><td><b>Normal</b></td><td>Bom equilíbrio para o Wi-Fi de casa.</td></tr>
+    <tr><td><b>Econômico</b></td><td>Imagem mais simples, para 4G ou Wi-Fi fraco.</td></tr>
+    <tr><td><b>Áudio</b></td><td>Liga o som do PC no celular. <a href="#audio">Veja como usar</a>.</td></tr>
+  </table></div>
+  <p>O botão de <b>tela cheia</b> aumenta a imagem. Nele, <b>E</b> e <b>D</b> são os botões esquerdo e direito do mouse. No iPhone, gire o aparelho para ver maior.</p>
+  <p>A transmissão para quando você toca em <b>Parar</b>, troca de aba, bloqueia o celular ou fica 5 minutos sem tocar nela.</p>
+  <p class="note"><b>Consumo aproximado da imagem:</b> Econômico, cerca de 20 MB por minuto. Normal, cerca de 80 MB por minuto. Alta pode passar de 300 MB por minuto. O valor muda conforme o que aparece na tela, e o gasto real é mostrado sobre a imagem.</p>
+</section>
+
+<section id="audio">
+  <h2>Ouvir o som do PC no celular</h2>
+  <p>Na aba <b>Tela</b>, toque em <b>Áudio</b> para ligar ou desligar. Não precisa transmitir a imagem junto. O som continua ao trocar de aba, e um aviso flutuante permite parar.</p>
+  <p><b>Segure o botão Áudio</b> por meio segundo para abrir as opções:</p>
+  <div class="table"><table>
+    <tr><th>Qualidade</th><th>Quando usar</th><th>Dados por hora</th></tr>
+    <tr><td><b>Padrão</b></td><td>Recomendada. Menor atraso, melhor para vídeo.</td><td>cerca de 0,7 GB</td></tr>
+    <tr><td><b>Alta</b></td><td>Música no Wi-Fi. Atraso de 1 a 2 segundos.</td><td>cerca de 1,4 GB</td></tr>
+    <tr><td><b>Máxima</b></td><td>Usa a mesma taxa de som do PC. Prefira Wi-Fi de 5 GHz.</td><td>1,4 GB ou mais</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Ouvir só o áudio (sem tela)</b>: para a imagem e deixa só o som.</li>
+    <li><b>Continuar com a tela bloqueada</b>: o som segue com o celular bloqueado. Desligado, ele para ao bloquear ou sair da página. Alguns celulares encerram o navegador para economizar bateria: nesse caso, abra a página e ligue o áudio de novo.</li>
+    <li>Com o celular bloqueado, os botões de música do próprio aparelho podem comandar a música do PC. Se ela ficar pausada por uns 3 minutos, o áudio se desliga para não gastar dados.</li>
+  </ul>
+  <p class="warn"><b>No 4G ou 5G, cuidado com o pacote de dados:</b> o áudio gasta mesmo quando o PC está em silêncio. Desligue quando não estiver ouvindo.</p>
+  <p>O som continua saindo também no PC.</p>
+</section>
+
+<section id="mouse">
+  <h2>Aba Mouse e Teclado</h2>
+  <h3>Teclado</h3>
+  <p>Toque no campo <b>Toque para digitar no PC</b> e escreva: o texto aparece no PC enquanto você digita, com acentos e também por ditado. Antes, clique no PC no lugar em que quer escrever. Abaixo há teclas prontas: Esc, Tab, Windows, Ctrl+A, apagar, setas e Enter.</p>
+  <h3>Touchpad</h3>
+  <figure>
+    <svg viewBox="0 0 620 190" role="img" aria-label="Gestos: um dedo move, toque clica, dois dedos rolam, toque com dois dedos é o botão direito">
+      <g><rect class="s-box" x="10" y="10" width="138" height="112" rx="14"/><circle class="s-acc" cx="55" cy="82" r="13"/><path class="s-line" d="M72 72l34-30M92 40h15v15"/></g>
+      <g><rect class="s-box" x="164" y="10" width="138" height="112" rx="14"/><circle class="s-acc" cx="233" cy="66" r="13"/><circle class="s-line" cx="233" cy="66" r="26"/></g>
+      <g><rect class="s-box" x="318" y="10" width="138" height="112" rx="14"/><circle class="s-acc" cx="365" cy="66" r="13"/><circle class="s-acc" cx="397" cy="66" r="13"/><path class="s-line" d="M428 36v60M420 45l8-9 8 9M420 87l8 9 8-9"/></g>
+      <g><rect class="s-box" x="472" y="10" width="138" height="112" rx="14"/><circle class="s-acc" cx="524" cy="66" r="13"/><circle class="s-acc" cx="558" cy="66" r="13"/><circle class="s-line" cx="524" cy="66" r="24"/><circle class="s-line" cx="558" cy="66" r="24"/></g>
+      <text class="s-t" x="79" y="148">Mover</text><text class="s-m" x="79" y="170">1 dedo</text>
+      <text class="s-t" x="233" y="148">Clicar</text><text class="s-m" x="233" y="170">toque rápido</text>
+      <text class="s-t" x="387" y="148">Rolar</text><text class="s-m" x="387" y="170">2 dedos</text>
+      <text class="s-t" x="541" y="148">Botão direito</text><text class="s-m" x="541" y="170">toque com 2</text>
+    </svg>
+  </figure>
+  <ul>
+    <li><b>Clique duplo</b>: dois toques rápidos.</li>
+    <li><b>Arrastar</b> (mover uma janela, selecionar texto): segure o botão <b>Esquerdo</b> com um dedo e deslize outro dedo no touchpad. Solte para terminar.</li>
+    <li><b>Lenta, Normal, Rápida</b>: a velocidade do ponteiro.</li>
+  </ul>
+  <p>Os mesmos gestos valem para o touchpad da aba <b>Tela</b>.</p>
+</section>
+
+<section id="log">
+  <h2>Aba Log</h2>
+  <p>É o diário do programa: conexões, avisos e erros. No dia a dia você não precisa dela. Quando algo falhar, o motivo costuma estar ali. <b>Copiar</b> leva o texto para você pedir ajuda, mas leia antes de publicar: ele pode mostrar endereços da sua rede.</p>
+</section>
+
+<section id="fora">
+  <h2>Usar fora de casa (Tailscale)</h2>
+  <p>O <b>Tailscale</b> é um aplicativo de outra empresa que cria uma rede particular e criptografada entre os seus aparelhos. Com ele, o celular alcança o PC pelo 4G ou por outro Wi-Fi.</p>
+  <ol class="steps">
+    <li>No PC, instale pelo site <a href="https://tailscale.com/download" rel="noreferrer">tailscale.com/download</a> e entre com uma conta.</li>
+    <li>No celular, instale o Tailscale pela loja de aplicativos, entre com <b>a mesma conta</b> e deixe-o ligado.</li>
+    <li>Na janela do NexoPC, aba <b>Conectar</b>, aponte a câmera para o QR Code <b>Fora de casa</b>.</li>
+  </ol>
+  <p>O endereço de fora de casa é diferente do de casa. Você pode guardar os dois na tela inicial, ou usar sempre o do Tailscale. O PC precisa estar ligado: o NexoPC não consegue ligar um PC desligado.</p>
+  <p class="warn"><b>Nunca abra a porta 8765 no roteador</b> para usar de fora. Use só o Tailscale.</p>
+</section>
+
+<section id="janela">
+  <h2>A janela do PC</h2>
+  <div class="table"><table>
+    <tr><th>Aba</th><th>O que tem</th></tr>
+    <tr><td><b>Conectar</b></td><td>Os QR Codes, os endereços para copiar, o código de 6 números e se há um celular conectado.</td></tr>
+    <tr><td><b>Como usar</b></td><td>Um resumo dos primeiros passos, a pasta da extensão e o botão <b>Abrir manual completo</b>, que mostra este manual.</td></tr>
+    <tr><td><b>Transmissão</b></td><td>Limites de qualidade, resolução e fluidez da tela. Também permite ou proíbe ver a tela e ouvir o som do PC.</td></tr>
+    <tr><td><b>Preferências</b></td><td>Iniciar com o Windows, aviso ao iniciar, permitir mouse e teclado, permitir desligar o PC e o tempo do desligamento. Aqui ficam também <b>Abrir pasta do app</b>, <b>Desconectar todos</b> (tira o acesso de todos os celulares) e <b>Sair do NexoPC</b>.</td></tr>
+    <tr><td><b>Atividade</b></td><td>Conexões, avisos e erros recentes.</td></tr>
+  </table></div>
+  <p>O botão direito no ícone perto do relógio traz atalhos, como copiar o endereço e <b>Sair</b>.</p>
+</section>
+
+<section id="seguranca">
+  <h2>Segurança: leia com atenção</h2>
+  <p class="warn"><b>Só entra quem você liberar</b>, com o QR Code ou o código de 6 números. Quem for liberado pode controlar o mouse e o teclado, ver a tela, ouvir o som e desligar o computador. Libere apenas os seus celulares.</p>
+  <ul>
+    <li>Perdeu um celular ou liberou alguém por engano? Clique em <b>Desconectar todos</b>, na aba <b>Preferências</b>, e leia o novo QR Code nos seus aparelhos.</li>
+    <li>Use só em redes de confiança, como a da sua casa. <b>Não use em Wi-Fi público</b>, de hotel, escola, trabalho ou café: antes, saia do programa pelo ícone perto do relógio.</li>
+    <li>Para visitas, use a rede de convidados do roteador, se ele tiver.</li>
+    <li>O endereço começa com <code>http://</code>, sem criptografia. Por isso o navegador escreve “Não seguro”. Alguém mal-intencionado na mesma rede poderia ler o que você digita ou vê, e até copiar a chave do celular: <b>não digite senhas pelo celular</b>. Pelo Tailscale, o caminho é criptografado.</li>
+    <li>Não usa tudo? Desligue o que não precisa na janela do PC: mouse e teclado, desligamento, tela e áudio. Música, volume e desligar o monitor continuam liberados.</li>
+    <li>O programa recusa acessos que venham direto da internet. Não contorne isso abrindo portas no roteador.</li>
+  </ul>
+</section>
+
+<section id="problemas">
+  <h2>Problemas comuns</h2>
+  <details open><summary>O celular não conecta ou a página não abre</summary>
+    <ul>
+      <li>O ícone do NexoPC está perto do relógio do PC? Se não, abra o programa.</li>
+      <li>O celular está no mesmo Wi-Fi, e não no 4G nem na rede de convidados? Desligue a VPN do celular, se houver.</li>
+      <li>O endereço começa com <code>http://</code> e termina com <code>:8765</code>?</li>
+      <li>Teste no próprio PC em <b>Abrir controle neste PC</b>. Se abrir ali e não no celular, é o firewall ou o roteador.</li>
+      <li><b>Firewall:</b> execute o instalador de novo com a opção do firewall ligada. Se você usa outro antivírus com firewall, libere o NexoPC nele.</li>
+      <li><b>Roteador:</b> procure a opção “isolamento de clientes” ou “AP isolation” e desligue.</li>
+    </ul>
+  </details>
+  <details open><summary>A página pede um código de 6 números</summary>
+    <p>Este navegador ainda não foi liberado. Digite o código que aparece no PC, na aba <b>Conectar</b>, ou leia o QR Code. Isso também acontece na primeira vez que você abre o ícone da tela inicial do iPhone, se limpar os dados do navegador ou depois de <b>Desconectar todos</b>. Após 5 erros, espere 1 minuto.</p>
+  </details>
+  <details id="ip-mudou" open><summary>Funcionava e parou: o endereço do PC mudou</summary>
+    <p>O roteador pode dar outro endereço ao PC. Leia o QR Code de novo e refaça o ícone da tela inicial. Para não acontecer mais, reserve um endereço fixo para o PC no roteador (“reserva de DHCP”).</p>
+  </details>
+  <details open><summary>“Extensão desconectada” na aba YT Music</summary>
+    <ul>
+      <li>Abra o YouTube Music <b>no mesmo navegador e perfil</b> em que instalou a extensão. O botão do celular abre o app instalado do YouTube Music ou, se não houver, o navegador padrão do Windows, que pode ser outro.</li>
+      <li>Veja se a extensão está ativada na página de extensões e clique no botão de recarregar dela. Depois tecle <kbd>F5</kbd> no YouTube Music.</li>
+      <li>Se o NexoPC ficou fechado, espere até um minuto com o YouTube Music aberto: ela reconecta sozinha.</li>
+      <li>Se a página de extensões mostrar erro no arquivo <code>config.js</code>, instale o NexoPC de novo e recarregue a extensão.</li>
+    </ul>
+  </details>
+  <details open><summary>“YouTube Music fechado no PC” ou “(sem login)”</summary>
+    <p>Toque em <b>Abrir no PC</b> e espere. Para o login, entre na sua conta em <code>music.youtube.com</code> no PC. Se a busca parar de funcionar para todos, o YouTube Music pode ter mudado: procure uma versão nova do NexoPC.</p>
+  </details>
+  <details open><summary>O áudio não sai no celular</summary>
+    <ul>
+      <li>Aumente o volume de mídia do celular e veja se não há um fone Bluetooth conectado.</li>
+      <li>Confira se algo está tocando no PC e se o Windows não está no mudo.</li>
+      <li>Na janela do PC, em <b>Transmissão</b>, ligue <b>Permitir enviar o áudio do PC</b>.</li>
+      <li>Desligue e ligue o botão <b>Áudio</b>. Depois de uma ligação, toque em qualquer lugar da página.</li>
+    </ul>
+  </details>
+  <details open><summary>O áudio falha ou dá estalos</summary>
+    <p>Use a qualidade <b>Padrão</b>, chegue mais perto do roteador e prefira o Wi-Fi de 5 GHz. Se estiver transmitindo a tela, mude para <b>Normal</b> ou <b>Econômico</b>, ou use <b>Ouvir só o áudio</b>.</p>
+  </details>
+  <details open><summary>Cores trocadas no Samsung Internet</summary>
+    <p>A opção <b>Locais escuros</b> do navegador recolore as páginas. O NexoPC se adapta, mas alguma cor pode ficar diferente. Desligue essa opção no menu do Samsung Internet ou use o Chrome.</p>
+  </details>
+  <details open><summary>“Tela indisponível no momento (PC bloqueado?)”</summary>
+    <p>O Windows não deixa programas mostrarem a tela de bloqueio nem os pedidos de permissão de administrador. Desbloqueie ou responda no próprio PC: a imagem volta sozinha.</p>
+  </details>
+  <details open><summary>O mouse ou o teclado não funcionam em uma janela</summary>
+    <p>Janelas abertas como administrador, como o Gerenciador de Tarefas, são protegidas pelo Windows. Clique em outra janela no PC. Veja também se <b>Permitir controlar mouse e teclado</b> está ligado em <b>Preferências</b>.</p>
+  </details>
+  <details open><summary>“Não foi possível abrir a porta 8765”</summary>
+    <p>Outro programa está usando essa porta. Reinicie o PC e abra o NexoPC de novo.</p>
+  </details>
+  <details open><summary>O PC some depois de um tempo</summary>
+    <p>Ele deve ter entrado em suspensão. Mude o tempo nas configurações de energia do Windows.</p>
+  </details>
+</section>
+
+<section id="desinstalar">
+  <h2>Desinstalar</h2>
+  <ol class="steps">
+    <li>No Windows, abra <b>Configurações</b> e a lista de <b>Aplicativos</b> instalados.</li>
+    <li>Procure <b>NexoPC</b>, clique em <b>Desinstalar</b> e confirme.</li>
+    <li>Se instalou a extensão, abra <code>chrome://extensions</code> ou <code>edge://extensions</code> e clique em <b>Remover</b>.</li>
+    <li>No celular, apague o ícone da tela inicial.</li>
+  </ol>
+  <p>Sobram só as suas preferências e o registro de eventos, em duas pastas pequenas chamadas <code>NexoPC</code>. Para apagá-las, tecle <kbd>Windows + R</kbd>, abra <code>%APPDATA%</code> e apague a pasta. Repita com <code>%LOCALAPPDATA%</code>.</p>
+</section>
+
+<p class="lead" style="font-size:15px">O NexoPC é um projeto independente, sem vínculo com Google, YouTube, Apple, Samsung, Microsoft ou Tailscale.</p>
+<a class="top" href="#inicio">Voltar ao índice</a>
+</main>
+</div>
+</div>
+<div class="page en" lang="en" id="inicio-en">
+<header>
+  <h1>NexoPC manual</h1>
+  <p class="lead">Control the music, volume, mouse, keyboard and screen of your Windows PC from your phone. Start here: it takes just a few minutes to set up.</p>
+</header>
+<div class="cols">
+<nav aria-label="Contents">
+  <b>In this manual</b>
+  <ol>
+    <li><a href="#como-funciona-en">What it is and how it works</a></li>
+    <li><a href="#instalar-en">Install on Windows</a></li>
+    <li><a href="#conectar-en">Connect your phone</a></li>
+    <li><a href="#tela-inicial-en">Add to the home screen</a></li>
+    <li><a href="#player-en">Player tab</a></li>
+    <li><a href="#desligar-en">Turn off the PC or monitor</a></li>
+    <li><a href="#yt-music-en">YT Music tab</a></li>
+    <li><a href="#extensao-en">Install the extension</a></li>
+    <li><a href="#tela-en">Screen tab</a></li>
+    <li><a href="#audio-en">Hear the PC on your phone</a></li>
+    <li><a href="#mouse-en">Mouse and keyboard tab</a></li>
+    <li><a href="#log-en">Log tab</a></li>
+    <li><a href="#fora-en">Use it away from home</a></li>
+    <li><a href="#janela-en">The PC window</a></li>
+    <li><a href="#seguranca-en">Security</a></li>
+    <li><a href="#problemas-en">Troubleshooting</a></li>
+    <li><a href="#desinstalar-en">Uninstall</a></li>
+  </ol>
+</nav>
+<main>
+
+
+<section id="como-funciona-en">
+  <h2>What it is and how it works</h2>
+  <p>NexoPC is a program that stays open on your PC. There is nothing to install on the phone: its browser opens a page served by <b>your own PC</b>.</p>
+  <figure>
+    <svg viewBox="0 0 620 220" role="img" aria-label="The phone talks to the PC over your home Wi-Fi">
+      <rect class="s-box" x="30" y="30" width="200" height="126" rx="12"/><rect class="s-scr" x="42" y="42" width="176" height="102" rx="6"/>
+      <circle class="s-acc" cx="130" cy="93" r="28"/><path d="M122 78v30l25-15z" fill="#fff"/>
+      <path class="s-line" d="M95 172h70M130 156v16"/>
+      <rect class="s-box" x="478" y="20" width="84" height="152" rx="16"/><rect class="s-scr" x="486" y="34" width="68" height="124" rx="7"/>
+      <rect class="s-acc" x="495" y="46" width="50" height="8" rx="4"/><rect class="s-acc" x="495" y="62" width="34" height="8" rx="4"/>
+      <circle class="s-acc" cx="520" cy="112" r="17"/><path d="M515 103v18l15-9z" fill="#fff"/>
+      <path class="s-dash" d="M250 108h210"/>
+      <path class="s-line" d="M325 72a42 42 0 0 1 60 0M337 84a25 25 0 0 1 36 0"/><circle class="s-acc" cx="355" cy="94" r="4"/>
+      <text class="s-t" x="130" y="204">Your PC</text><text class="s-t" x="520" y="204">Your phone</text><text class="s-m" x="355" y="136">Home Wi-Fi</text>
+    </svg>
+    <figcaption>The phone gives the commands, the PC carries them out. They talk directly over your network.</figcaption>
+  </figure>
+  <ul>
+    <li><b>At home, commands, screen and sound do not go through the internet</b> or anyone else's server. There is no account.</li>
+    <li>The PC must be on, not asleep, with NexoPC open.</li>
+    <li>Phone and PC must be on the same network. Away from home, <a href="#fora-en">you can use Tailscale</a>.</li>
+  </ul>
+  <p class="note"><b>What uses the internet:</b> some cover art. To find a sharper cover, the PC looks up the title and artist of what is playing in Apple's public catalog (iTunes). Covers from YouTube and Apple are downloaded directly by the phone. YouTube Music itself also needs the internet, of course.</p>
+</section>
+
+<section id="instalar-en">
+  <h2>Install on Windows</h2>
+  <ol class="steps">
+    <li>Open the file <b>NexoPC-Setup.exe</b>.</li>
+    <li>Windows may show a blue screen saying <b>“Windows protected your PC”</b>. It appears because the program does not have a paid digital signature. If you downloaded the file from the project's official page, click <b>More info</b> and then <b>Run anyway</b>. If it came from anywhere else, do not open it.</li>
+    <li>Windows asks whether to allow changes to your device. Click <b>Yes</b>: the installer needs this to copy the program and open the firewall.</li>
+    <li>Choose <b>English</b> on the first screen if it is not already selected. Click <b>Next</b> until you reach <b>Options</b>:
+      <ul>
+        <li><b>Allow phone connections (Windows Firewall)</b>: leave it on. Without it, the phone usually cannot connect. It only opens access to your local network and Tailscale.</li>
+        <li><b>Start with Windows</b>: the PC is ready as soon as you sign in.</li>
+        <li><b>Create a desktop shortcut</b>: if you like.</li>
+      </ul>
+    </li>
+    <li>Click <b>Install</b> and then <b>Finish</b>. The NexoPC window opens.</li>
+  </ol>
+  <p class="note">Closing the window does not close the program. It stays in the blue icon near the Windows clock (sometimes hidden behind the small <b>^</b> arrow). Double-click the icon to open the window again.</p>
+</section>
+
+<section id="conectar-en">
+  <h2>Connect your phone</h2>
+  <ol class="steps">
+    <li>Connect the phone to the <b>same Wi-Fi</b> as the PC. The PC may use a cable, as long as it is the same router.</li>
+    <li>On the PC, open the NexoPC window on the <b>Connect</b> tab.</li>
+    <li>Point the phone camera at the QR Code <b>On your home Wi-Fi</b>. The <b>Away from home</b> code is only for Tailscale users.</li>
+    <li>Tap the address that appears. On <b>iPhone</b> it opens in Safari. On <b>Android</b> it opens in Chrome or the phone's browser. If the Android camera does not read the code, use Google Lens.</li>
+  </ol>
+  <p>Each phone is allowed only once: the QR Code already carries your PC's key. Do not publish or send pictures of it.</p>
+  <p>You can also type the address shown below the code into the browser. It looks like <code>http://192.168.0.10:8765</code> (yours will be different). Type <code>http://</code>, not <code>https://</code>. The page then asks for the <b>6-digit code</b> shown on the same tab, which changes after it is used.</p>
+  <p>Once connected, the dot at the top of the page turns green. The browser may write “Not secure” next to the address: <a href="#seguranca-en">see what that means</a>.</p>
+</section>
+
+<section id="tela-inicial-en">
+  <h2>Add it to your home screen</h2>
+  <p>NexoPC then opens with one tap, like an app.</p>
+  <h3>iPhone (Safari)</h3>
+  <ol>
+    <li>With the page open in Safari, tap <b>Share</b> (the square with an up arrow). On some iPhones it is inside the <b>…</b> button.</li>
+    <li>Scroll and tap <b>Add to Home Screen</b>.</li>
+    <li>Tap <b>Add</b>.</li>
+  </ol>
+  <h3>Android (Chrome)</h3>
+  <ol>
+    <li>With the page open, tap the <b>⋮</b> menu.</li>
+    <li>Tap <b>Add to Home screen</b> and confirm.</li>
+  </ol>
+  <p>In Samsung Internet, the option is in the <b>≡</b> menu. Names may vary a little between versions.</p>
+  <p class="note">The icon stores the PC's address. If the address changes, the icon stops working: <a href="#ip-mudou-en">see how to fix it</a>.</p>
+</section>
+
+<section id="player-en">
+  <h2>Player tab</h2>
+  <ul>
+    <li><b>Windows volume</b>: drag the bar or use the lower, mute and raise buttons. This is the PC's main volume.</li>
+    <li><b>Now playing</b>: shows the cover, title and time of what is playing on the PC, whether in Spotify, the browser or any program that reports its music to Windows. The buttons are previous, play/pause and next.</li>
+    <li><b>Tap the music card</b> to open the full-screen player. There you can also seek with the time bar and change the volume. When the song is from YouTube Music, a heart may appear so you can like it.</li>
+    <li><b>Open YouTube Music on the PC</b> appears when nothing is playing.</li>
+  </ul>
+</section>
+
+<section id="desligar-en">
+  <h2>Turn off the PC or the monitor</h2>
+  <p>The buttons are on the <b>Player</b> tab.</p>
+  <h3>Shut down the PC</h3>
+  <p>Tap <b>Shut down the PC</b> and confirm with <b>Shut down</b>. A countdown starts, and until it ends you can change your mind with <b>Cancel shutdown</b>.</p>
+  <p class="warn"><b>Save your files first.</b> When the countdown ends, open programs are closed without saving.</p>
+  <h3>Choose the countdown time</h3>
+  <p>The default is 10 seconds. To change it, open the NexoPC window on the PC, go to <b>Preferences</b> and use <b>−</b> and <b>+</b> on the line <b>Allow shutting down from the phone</b>. It goes from 5 seconds to 1 hour. A longer time works as a sleep timer: ask for the shutdown half an hour before bed, for example. The new time applies to the next shutdown, not to one already counting down.</p>
+  <h3>Turn off the monitor</h3>
+  <p>Tap <b>Turn off the monitor</b>. Only the screen goes dark: the PC stays on and the music keeps playing. The monitor wakes up when the mouse or keyboard is used, including from the phone.</p>
+</section>
+
+<section id="yt-music-en">
+  <h2>YT Music tab</h2>
+  <p>Pick YouTube Music songs on the phone and they <b>play on the PC</b>. This tab is optional and needs the <a href="#extensao-en">extension in the PC's browser</a>.</p>
+  <div class="table"><table>
+    <tr><th>Section</th><th>What it is for</th></tr>
+    <tr><td><b>Search</b></td><td>Finds songs, artists, albums and playlists.</td></tr>
+    <tr><td><b>Home</b></td><td>Your account's suggestions, as on the website.</td></tr>
+    <tr><td><b>Library</b></td><td>Your playlists and what you saved. You must be signed in on the PC.</td></tr>
+    <tr><td><b>Queue</b></td><td>What comes next. Tap a song to jump to it.</td></tr>
+  </table></div>
+  <p>Each song's menu has <b>Play now</b>, <b>Like</b>, <b>Play next</b> and <b>Add to queue</b>. If YouTube Music is closed, tap <b>Open on PC</b> and wait a few seconds.</p>
+</section>
+
+<section id="extensao-en">
+  <h2>Install the YouTube Music extension</h2>
+  <p>The extension connects the YouTube Music page open on the PC to NexoPC. It works in <b>Google Chrome</b> and <b>Microsoft Edge</b> on the PC. It does not work in Firefox. Nothing is installed on the phone.</p>
+  <h3>First: find the extension folder</h3>
+  <p>In the NexoPC window on the PC, open the <b>How to use</b> tab and click <b>Open extension folder</b>. The folder is called <code>extensao-ytmusic</code>. In a normal installation, the path is:</p>
+  <p><code>C:\Program Files\NexoPC\extensao-ytmusic</code></p>
+  <h3>In Google Chrome</h3>
+  <ol class="steps">
+    <li>Type <code>chrome://extensions</code> in the address bar and press Enter.</li>
+    <li>Turn on <b>Developer mode</b>, in the top right corner.</li>
+    <li>Click <b>Load unpacked</b>.</li>
+    <li>Choose the <code>extensao-ytmusic</code> folder (the whole folder, without opening it) and click <b>Select Folder</b>.</li>
+    <li>Check that <b>NexoPC — YouTube Music</b> is in the list and turned on.</li>
+    <li>Open <code>music.youtube.com</code> and sign in. If the page was already open, reload it with <kbd>F5</kbd>.</li>
+  </ol>
+  <h3>In Microsoft Edge</h3>
+  <ol class="steps">
+    <li>Type <code>edge://extensions</code> in the address bar and press Enter.</li>
+    <li>Turn on <b>Developer mode</b>, in the menu on the left.</li>
+    <li>Click <b>Load unpacked</b>.</li>
+    <li>Choose the <code>extensao-ytmusic</code> folder and confirm.</li>
+    <li>Open <code>music.youtube.com</code>, sign in and, if the page was already open, press <kbd>F5</kbd>.</li>
+  </ol>
+  <p>Done: on the phone, the <b>YT Music</b> tab should show <b>Connected to YouTube Music</b>.</p>
+  <p class="note"><b>Do not delete or move the folder</b> afterwards: the browser reads the extension from there. It may also warn you about developer mode extensions. That is normal for an extension that does not come from the store.</p>
+  <h3>What it does with your account</h3>
+  <ul>
+    <li><b>It does:</b> use the account already signed in to the browser to search, show your playlists, play, edit the queue and like songs when you ask. Plays and likes count on your account, as if you were using the website.</li>
+    <li><b>It does not:</b> ask for, see or send your Google password. Your sign-in never leaves the browser. It only works on <code>music.youtube.com</code> and only talks to NexoPC on the same PC.</li>
+  </ul>
+  <p>The <code>config.js</code> file inside the folder holds a password created just for your PC. Do not send that file to anyone.</p>
+  <p><b>After updating NexoPC</b>, go back to the extensions page, click the extension's reload button and press <kbd>F5</kbd> in YouTube Music.</p>
+</section>
+
+<section id="tela-en">
+  <h2>Screen tab (Tela)</h2>
+  <p>Shows the PC screen on your phone and lets you use it. Tap <b>Start streaming</b>. With more than one monitor, you see the one the mouse pointer is on.</p>
+  <div class="table"><table>
+    <tr><th>Control</th><th>What it does</th></tr>
+    <tr><td><b>1×, 2×, 3×</b></td><td>Zooms in around the mouse pointer.</td></tr>
+    <tr><td><b>Touchpad</b></td><td>Your finger pushes the pointer, like a laptop touchpad.</td></tr>
+    <tr><td><b>Direct touch</b></td><td>Clicks exactly where you tap.</td></tr>
+    <tr><td><b>High · 60</b></td><td>Sharper, smoother picture. Uses a lot of data: use it on Wi-Fi.</td></tr>
+    <tr><td><b>Normal</b></td><td>A good balance for home Wi-Fi.</td></tr>
+    <tr><td><b>Data saver</b></td><td>A simpler picture, for 4G or weak Wi-Fi.</td></tr>
+    <tr><td><b>Audio</b></td><td>Plays the PC's sound on the phone. <a href="#audio-en">See how to use it</a>.</td></tr>
+  </table></div>
+  <p>The <b>full screen</b> button enlarges the picture. There, <b>L</b> and <b>R</b> are the left and right mouse buttons. On iPhone, rotate the phone for a larger view.</p>
+  <p>Streaming stops when you tap <b>Stop</b>, switch tabs, lock the phone or go 5 minutes without touching it.</p>
+  <p class="note"><b>Approximate data use for the picture:</b> Data saver, about 20 MB per minute. Normal, about 80 MB per minute. High can exceed 300 MB per minute. It depends on what is on the screen, and the actual use is shown over the picture.</p>
+</section>
+
+<section id="audio-en">
+  <h2>Hear the PC's sound on your phone</h2>
+  <p>On the <b>Screen</b> tab, tap <b>Audio</b> to turn it on or off. You do not need to stream the picture too. The sound continues when you switch tabs, and a floating notice lets you stop it.</p>
+  <p><b>Hold the Audio button</b> for half a second to open the options:</p>
+  <div class="table"><table>
+    <tr><th>Quality</th><th>When to use it</th><th>Data per hour</th></tr>
+    <tr><td><b>Standard</b></td><td>Recommended. Shortest delay, best for video.</td><td>about 0.7 GB</td></tr>
+    <tr><td><b>High</b></td><td>Music on Wi-Fi. Delay of 1 to 2 seconds.</td><td>about 1.4 GB</td></tr>
+    <tr><td><b>Maximum</b></td><td>Uses the PC's own sample rate. Prefer 5 GHz Wi-Fi.</td><td>1.4 GB or more</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Audio only (no screen)</b>: stops the picture and keeps the sound.</li>
+    <li><b>Keep playing when locked</b>: the sound continues with the phone locked. When off, it stops when you lock the phone or leave the page. Some phones close the browser to save battery: if that happens, open the page and turn the audio on again.</li>
+    <li>With the phone locked, its own music buttons may control the music on the PC. If it stays paused for about 3 minutes, the audio turns itself off to save data.</li>
+  </ul>
+  <p class="warn"><b>On 4G or 5G, watch your data plan:</b> audio uses data even when the PC is silent. Turn it off when you are not listening.</p>
+  <p>The sound also keeps playing on the PC.</p>
+</section>
+
+<section id="mouse-en">
+  <h2>Mouse and keyboard tab (Mouse e Teclado)</h2>
+  <h3>Keyboard</h3>
+  <p>Tap the field <b>Tap to type on the PC</b> and write: the text appears on the PC as you type, with accents and dictation too. First click on the PC where you want to write. Below it there are ready-made keys: Esc, Tab, Windows, Ctrl+A, delete, arrows and Enter.</p>
+  <h3>Touchpad</h3>
+  <figure>
+    <svg viewBox="0 0 620 190" role="img" aria-label="Gestures: one finger moves, a tap clicks, two fingers scroll, a two-finger tap is a right click">
+      <g><rect class="s-box" x="10" y="10" width="138" height="112" rx="14"/><circle class="s-acc" cx="55" cy="82" r="13"/><path class="s-line" d="M72 72l34-30M92 40h15v15"/></g>
+      <g><rect class="s-box" x="164" y="10" width="138" height="112" rx="14"/><circle class="s-acc" cx="233" cy="66" r="13"/><circle class="s-line" cx="233" cy="66" r="26"/></g>
+      <g><rect class="s-box" x="318" y="10" width="138" height="112" rx="14"/><circle class="s-acc" cx="365" cy="66" r="13"/><circle class="s-acc" cx="397" cy="66" r="13"/><path class="s-line" d="M428 36v60M420 45l8-9 8 9M420 87l8 9 8-9"/></g>
+      <g><rect class="s-box" x="472" y="10" width="138" height="112" rx="14"/><circle class="s-acc" cx="524" cy="66" r="13"/><circle class="s-acc" cx="558" cy="66" r="13"/><circle class="s-line" cx="524" cy="66" r="24"/><circle class="s-line" cx="558" cy="66" r="24"/></g>
+      <text class="s-t" x="79" y="148">Move</text><text class="s-m" x="79" y="170">1 finger</text>
+      <text class="s-t" x="233" y="148">Click</text><text class="s-m" x="233" y="170">quick tap</text>
+      <text class="s-t" x="387" y="148">Scroll</text><text class="s-m" x="387" y="170">2 fingers</text>
+      <text class="s-t" x="541" y="148">Right click</text><text class="s-m" x="541" y="170">2-finger tap</text>
+    </svg>
+  </figure>
+  <ul>
+    <li><b>Double click</b>: two quick taps.</li>
+    <li><b>Drag</b> (move a window, select text): hold the <b>Left</b> button with one finger and slide another finger on the touchpad. Let go to finish.</li>
+    <li><b>Slow, Normal, Fast</b>: pointer speed.</li>
+  </ul>
+  <p>The same gestures work on the touchpad in the <b>Screen</b> tab.</p>
+</section>
+
+<section id="log-en">
+  <h2>Log tab</h2>
+  <p>The program's diary: connections, warnings and errors. You do not need it day to day. When something fails, the reason is usually there. <b>Copy</b> copies the text so you can ask for help, but read it before posting: it may show addresses from your network.</p>
+</section>
+
+<section id="fora-en">
+  <h2>Use it away from home (Tailscale)</h2>
+  <p><b>Tailscale</b> is an app from another company that creates a private, encrypted network between your devices. With it, the phone reaches the PC over 4G or another Wi-Fi.</p>
+  <ol class="steps">
+    <li>On the PC, install it from <a href="https://tailscale.com/download" rel="noreferrer">tailscale.com/download</a> and sign in.</li>
+    <li>On the phone, install Tailscale from the app store, sign in with <b>the same account</b> and leave it on.</li>
+    <li>In the NexoPC window, on the <b>Connect</b> tab, point the camera at the <b>Away from home</b> QR Code.</li>
+  </ol>
+  <p>The away-from-home address is different from the home one. You can keep both on your home screen, or always use the Tailscale one. The PC must be on: NexoPC cannot turn on a PC that is off.</p>
+  <p class="warn"><b>Never open port 8765 on your router</b> for outside access. Use only Tailscale.</p>
+</section>
+
+<section id="janela-en">
+  <h2>The PC window</h2>
+  <div class="table"><table>
+    <tr><th>Tab</th><th>What it has</th></tr>
+    <tr><td><b>Connect</b></td><td>The QR Codes, the addresses to copy, the 6-digit code and whether a phone is connected.</td></tr>
+    <tr><td><b>How to use</b></td><td>A summary of the first steps, the extension folder and the <b>Open full manual</b> button, which shows this manual.</td></tr>
+    <tr><td><b>Streaming</b></td><td>Limits for screen quality, resolution and smoothness. Also allows or blocks viewing the screen and hearing the PC.</td></tr>
+    <tr><td><b>Preferences</b></td><td>Start with Windows, notice at startup, allow mouse and keyboard, allow shutting down the PC and the shutdown time. Also here: <b>Open app folder</b>, <b>Disconnect all</b> (which removes access from every phone) and <b>Exit NexoPC</b>.</td></tr>
+    <tr><td><b>Activity</b></td><td>Recent connections, warnings and errors.</td></tr>
+  </table></div>
+  <p>Right-click the icon near the clock for shortcuts such as copying the address and <b>Exit</b>.</p>
+</section>
+
+<section id="seguranca-en">
+  <h2>Security: please read carefully</h2>
+  <p class="warn"><b>Only people you allow can get in</b>, with the QR Code or the 6-digit code. Anyone allowed can control the mouse and keyboard, see the screen, hear the sound and shut down the computer. Allow only your own phones.</p>
+  <ul>
+    <li>Lost a phone or allowed someone by mistake? Click <b>Disconnect all</b> on the <b>Preferences</b> tab, then scan the new QR Code on your devices.</li>
+    <li>Use it only on networks you trust, such as your home. <b>Do not use it on public Wi-Fi</b>, or at hotels, schools, work or cafés: exit the program first, from the icon near the clock.</li>
+    <li>For visitors, use your router's guest network, if it has one.</li>
+    <li>The address starts with <code>http://</code>, without encryption. That is why the browser writes “Not secure”. Someone malicious on the same network could read what you type or see, and even copy the phone's key: <b>do not type passwords from the phone</b>. Over Tailscale, the connection is encrypted.</li>
+    <li>Do not use everything? Turn off what you do not need in the PC window: mouse and keyboard, shutdown, screen and audio. Music, volume and turning off the monitor stay available.</li>
+    <li>The program refuses access coming directly from the internet. Do not work around this by opening ports on the router.</li>
+  </ul>
+</section>
+
+<section id="problemas-en">
+  <h2>Troubleshooting</h2>
+  <details open><summary>The phone does not connect or the page does not open</summary>
+    <ul>
+      <li>Is the NexoPC icon near the PC's clock? If not, open the program.</li>
+      <li>Is the phone on the same Wi-Fi, not on 4G or the guest network? Turn off any VPN on the phone.</li>
+      <li>Does the address start with <code>http://</code> and end with <code>:8765</code>?</li>
+      <li>Test on the PC itself with <b>Open control on this PC</b>. If it opens there but not on the phone, the cause is the firewall or the router.</li>
+      <li><b>Firewall:</b> run the installer again with the firewall option on. If you use another antivirus with a firewall, allow NexoPC in it.</li>
+      <li><b>Router:</b> look for “client isolation” or “AP isolation” and turn it off.</li>
+    </ul>
+  </details>
+  <details open><summary>The page asks for a 6-digit code</summary>
+    <p>This browser has not been allowed yet. Type the code shown on the PC, on the <b>Connect</b> tab, or scan the QR Code. This also happens the first time you open the iPhone home screen icon, if you clear the browser's data, or after <b>Disconnect all</b>. After 5 wrong codes, wait 1 minute.</p>
+  </details>
+  <details id="ip-mudou-en" open><summary>It used to work and stopped: the PC's address changed</summary>
+    <p>The router may give the PC a new address. Scan the QR Code again and recreate the home screen icon. To keep it from happening again, reserve a fixed address for the PC on the router (“DHCP reservation”).</p>
+  </details>
+  <details open><summary>“Extension disconnected” on the YT Music tab</summary>
+    <ul>
+      <li>Open YouTube Music <b>in the same browser and profile</b> where you installed the extension. The phone's button opens the installed YouTube Music app or, if there is none, the Windows default browser, which may be a different one.</li>
+      <li>Check that the extension is turned on in the extensions page and click its reload button. Then press <kbd>F5</kbd> in YouTube Music.</li>
+      <li>If NexoPC was closed, wait up to a minute with YouTube Music open: it reconnects by itself.</li>
+      <li>If the extensions page shows an error in <code>config.js</code>, install NexoPC again and reload the extension.</li>
+    </ul>
+  </details>
+  <details open><summary>“YouTube Music closed on the PC” or “(not signed in)”</summary>
+    <p>Tap <b>Open on PC</b> and wait. To sign in, use your account at <code>music.youtube.com</code> on the PC. If search stops working for everyone, YouTube Music may have changed: look for a new version of NexoPC.</p>
+  </details>
+  <details open><summary>No sound on the phone</summary>
+    <ul>
+      <li>Raise the phone's media volume and check that no Bluetooth headset is connected.</li>
+      <li>Check that something is playing on the PC and that Windows is not muted.</li>
+      <li>In the PC window, under <b>Streaming</b>, turn on <b>Allow sending the PC's audio</b>.</li>
+      <li>Turn the <b>Audio</b> button off and on. After a phone call, tap anywhere on the page.</li>
+    </ul>
+  </details>
+  <details open><summary>The sound breaks up or crackles</summary>
+    <p>Use <b>Standard</b> quality, move closer to the router and prefer 5 GHz Wi-Fi. If you are streaming the screen, switch to <b>Normal</b> or <b>Data saver</b>, or use <b>Ouvir só o áudio</b> (Audio only).</p>
+  </details>
+  <details open><summary>Wrong colors in Samsung Internet</summary>
+    <p>The browser's option for darkening web pages (<b>Locais escuros</b> in Portuguese) recolors them. NexoPC adapts, but some colors may look different. Turn that option off in the Samsung Internet menu or use Chrome.</p>
+  </details>
+  <details open><summary>“Screen unavailable right now (PC locked?)”</summary>
+    <p>Windows does not let programs show the lock screen or administrator prompts. Unlock or answer on the PC itself: the picture comes back on its own.</p>
+  </details>
+  <details open><summary>The mouse or keyboard does not work in one window</summary>
+    <p>Windows protects programs running as administrator, such as Task Manager. Click another window on the PC. Also check that <b>Allow mouse and keyboard control</b> is on under <b>Preferences</b>.</p>
+  </details>
+  <details open><summary>“Could not open port 8765”</summary>
+    <p>Another program is using that port. Restart the PC and open NexoPC again.</p>
+  </details>
+  <details open><summary>The PC disappears after a while</summary>
+    <p>It has probably gone to sleep. Change the time in the Windows power settings.</p>
+  </details>
+</section>
+
+<section id="desinstalar-en">
+  <h2>Uninstall</h2>
+  <ol class="steps">
+    <li>In Windows, open <b>Settings</b> and the list of installed <b>Apps</b>.</li>
+    <li>Find <b>NexoPC</b>, click <b>Uninstall</b> and confirm.</li>
+    <li>If you installed the extension, open <code>chrome://extensions</code> or <code>edge://extensions</code> and click <b>Remove</b>.</li>
+    <li>On the phone, delete the home screen icon.</li>
+  </ol>
+  <p>Only your preferences and the event log remain, in two small folders called <code>NexoPC</code>. To delete them, press <kbd>Windows + R</kbd>, open <code>%APPDATA%</code> and delete the folder. Do the same with <code>%LOCALAPPDATA%</code>.</p>
+</section>
+
+<p class="lead" style="font-size:15px">NexoPC is an independent project, not affiliated with Google, YouTube, Apple, Samsung, Microsoft or Tailscale.</p>
+<a class="top" href="#inicio-en">Back to contents</a>
+</main>
+</div>
+</div>
+<script>
+// Idioma: o escolhido antes, ou ?lang=en no endereço, ou o do navegador. Sem JavaScript, fica em português.
+(function () {
+  var root = document.documentElement, buttons = document.querySelectorAll('.langs button');
+  var TITLES = { 'pt-BR': 'Manual do NexoPC', en: 'NexoPC manual' };
+  function each(list, f) { Array.prototype.forEach.call(list, f); }
+  function show(lang) {
+    root.lang = lang;
+    document.title = TITLES[lang];
+    each(buttons, function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false'); });
+  }
+  function saved() { try { return localStorage.getItem('manualLang'); } catch (e) { return null; } }
+  each(buttons, function (b) {
+    b.addEventListener('click', function () {
+      var lang = b.getAttribute('data-lang');
+      show(lang);
+      try { localStorage.setItem('manualLang', lang); } catch (e) {}
+    });
+  });
+  var asked = /[?&]lang=(en|pt)/.exec(location.search), old = saved(), hash = location.hash;
+  if (asked) show(asked[1] === 'en' ? 'en' : 'pt-BR');
+  else if (/^#.+-en$/.test(hash)) show('en');
+  else if (hash.length > 1) show('pt-BR');
+  else if (old && TITLES[old]) show(old);
+  else show(/^pt/i.test(navigator.language || 'pt') ? 'pt-BR' : 'en');
+  // A parte pedida no endereço estava escondida quando a página abriu.
+  if (hash.length > 1) { var part = document.getElementById(hash.slice(1)); if (part) part.scrollIntoView(); }
+})();
+</script>
+</body>
+</html>

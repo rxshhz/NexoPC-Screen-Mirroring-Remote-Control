@@ -1,0 +1,29 @@
+# Segredos: nunca publicar
+# config.js guarda a senha da extensão deste PC (o app ou o instalador cria)
+config.js
+*.pem
+*.crx
+*.keystore
+*.jks
+
+# Gerados pela compilação
+dist/
+*.exe
+*.apk
+*.tmp
+
+# Cópias e configurações pessoais
+backups/
+*.log
+.claude/
+skills-lock.json
+.vs/
+.vscode/
+Thumbs.db
+desktop.ini
+
+# Instalador e textos da página de versões (Releases): vão anexados lá, não no código
+/release/
+
+# App Android: ainda não é oferecido
+/android/
