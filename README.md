@@ -12,7 +12,7 @@
 **Controle o seu PC com Windows pelo celular: música, volume, mouse, teclado, tela e som.** O celular usa só o
 navegador, sem instalar nada e sem cadastro. Funciona no iPhone e no Android, pela sua própria rede.
 
-### [⬇ Baixar o instalador](https://github.com/rxshhz/NexoPC/releases/latest)
+### [⬇ Baixar o instalador](https://github.com/rxshhz/NexoPC-Screen-Mirroring-Remote-Control/releases/latest)
 
 > **Aviso:** só controla o PC o celular liberado pelo QR Code ou pelo código de 6 números, mas a conexão na rede
 > local não é criptografada. Use só em redes de confiança. Veja [Segurança](#segurança).
@@ -78,7 +78,7 @@ flowchart LR
 
 ## Instalação
 
-1. Baixe o `NexoPC-Setup.exe` na [página de versões](https://github.com/rxshhz/NexoPC/releases/latest) e execute. Se preferir,
+1. Baixe o `NexoPC-Setup.exe` na [página de versões](https://github.com/rxshhz/NexoPC-Screen-Mirroring-Remote-Control/releases/latest) e execute. Se preferir,
    [compile o seu](#como-compilar).
 2. O SmartScreen pode avisar que "O Windows protegeu o computador", porque o `.exe` **não é assinado**. Só
    continue se o arquivo veio deste repositório ou se você mesmo o compilou: **Mais informações** >
@@ -191,7 +191,7 @@ conexão.
 
 ## Contribuir
 
-Achou um erro ou tem uma ideia? Abra uma [issue](https://github.com/rxshhz/NexoPC/issues). Diga a versão do NexoPC, a do Windows, o celular, o
+Achou um erro ou tem uma ideia? Abra uma [issue](https://github.com/rxshhz/NexoPC-Screen-Mirroring-Remote-Control/issues). Diga a versão do NexoPC, a do Windows, o celular, o
 navegador e como repetir o problema. **Não publique** o QR Code, o `config.js` nem o `config.ini`: eles dão acesso
 ao seu PC. As mudanças de cada versão estão no [CHANGELOG](CHANGELOG.md).
 

@@ -17,7 +17,7 @@ O QUE VOCÊ PRECISA
 COMO INSTALAR
 -------------
 1. Baixe o NexoPC-Setup.exe em:
-   https://github.com/rxshhz/NexoPC/releases/latest
+   https://github.com/rxshhz/NexoPC-Screen-Mirroring-Remote-Control/releases/latest
 2. Abra o arquivo. Se aparecer "O Windows protegeu o computador", clique em
    "Mais informações" e em "Executar assim mesmo". O aviso aparece porque o
    programa não tem assinatura digital paga.
@@ -63,7 +63,7 @@ SEGURANÇA
 - Perdeu um celular? Janela do NexoPC > Preferências > Desconectar todos.
 
 
-Página do projeto: https://github.com/rxshhz/NexoPC
+Página do projeto: https://github.com/rxshhz/NexoPC-Screen-Mirroring-Remote-Control
 Licença: MIT. Projeto independente, sem vínculo com Google, YouTube, Apple
 ou Samsung.
 
@@ -87,7 +87,7 @@ WHAT YOU NEED
 INSTALL
 -------
 1. Download NexoPC-Setup.exe from:
-   https://github.com/rxshhz/NexoPC/releases/latest
+   https://github.com/rxshhz/NexoPC-Screen-Mirroring-Remote-Control/releases/latest
 2. Open the file. If "Windows protected your PC" appears, click "More info"
    and "Run anyway". It appears because the program has no paid digital
    signature.
@@ -133,6 +133,6 @@ SECURITY
 - Lost a phone? NexoPC window > Preferences > Disconnect all.
 
 
-Project page: https://github.com/rxshhz/NexoPC
+Project page: https://github.com/rxshhz/NexoPC-Screen-Mirroring-Remote-Control
 License: MIT. Independent project, not affiliated with Google, YouTube,
 Apple or Samsung.

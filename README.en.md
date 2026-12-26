@@ -12,7 +12,7 @@
 **Control your Windows PC from your phone: music, volume, mouse, keyboard, screen and sound.** The phone only needs
 its browser: nothing to install, no account. Works on iPhone and Android, over your own network.
 
-### [⬇ Download the installer](https://github.com/rxshhz/NexoPC/releases/latest)
+### [⬇ Download the installer](https://github.com/rxshhz/NexoPC-Screen-Mirroring-Remote-Control/releases/latest)
 
 > **Warning:** only phones allowed with the QR Code or the 6-digit code can control the PC, but local traffic is not
 > encrypted. Use it only on networks you trust. See [Security](#security).
@@ -77,7 +77,7 @@ flowchart LR
 
 ## Install
 
-1. Download `NexoPC-Setup.exe` from the [Releases page](https://github.com/rxshhz/NexoPC/releases/latest) and run it, or
+1. Download `NexoPC-Setup.exe` from the [Releases page](https://github.com/rxshhz/NexoPC-Screen-Mirroring-Remote-Control/releases/latest) and run it, or
    [build it yourself](#build).
 2. SmartScreen may warn you because the file is **not code-signed**. Only continue if it came from this repository
    or you built it: **More info** > **Run anyway**.
@@ -143,7 +143,7 @@ This creates `dist\NexoPC.exe` and `dist\NexoPC-Setup.exe`. To run without insta
 
 ## Contributing
 
-Found a bug or have an idea? Open an [issue](https://github.com/rxshhz/NexoPC/issues) with your NexoPC and Windows versions, phone, browser and the
+Found a bug or have an idea? Open an [issue](https://github.com/rxshhz/NexoPC-Screen-Mirroring-Remote-Control/issues) with your NexoPC and Windows versions, phone, browser and the
 steps to reproduce it. **Never post** your QR Code, `config.js` or `config.ini`: they give access to your PC.
 
 ## License
