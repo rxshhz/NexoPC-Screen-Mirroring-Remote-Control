@@ -86,8 +86,9 @@ flowchart LR
 5. Point your phone camera at the QR Code in the **Connect** tab. If you type the address instead, the page asks for
    the 6-digit code shown in the same tab.
 
-For YouTube Music, open `chrome://extensions` (or `edge://extensions`), turn on developer mode, choose
-**Load unpacked** and select the `extensao-ytmusic` folder inside the app folder.
+For YouTube Music, click **Copy extension folder** in the **How to use** tab of the NexoPC window. Then open
+`chrome://extensions` (or `edge://extensions`), turn on developer mode, choose **Load unpacked**, paste with
+Ctrl+V and confirm. Always use the installed folder: the one in this repository does not have your PC's password.
 
 To use it away from home, install [Tailscale](https://tailscale.com/download) on both devices. Do not forward port
 8765 on your router.

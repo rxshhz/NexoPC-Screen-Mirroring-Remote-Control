@@ -125,7 +125,7 @@ namespace NexoPCSetup
         static readonly string[] Files =
         {
             Exe, "PlayerRemoto.apk", Uninstaller, @"extensao-ytmusic\config.js", @"extensao-ytmusic\manifest.json", @"extensao-ytmusic\background.js",
-            @"extensao-ytmusic\content.js", @"extensao-ytmusic\page.js", @"extensao-ytmusic\COMO INSTALAR.txt",
+            @"extensao-ytmusic\content.js", @"extensao-ytmusic\page.js", @"extensao-ytmusic\pasta-errada.html", @"extensao-ytmusic\COMO INSTALAR.txt",
             @"extensao-ytmusic\icons\icon16.png", @"extensao-ytmusic\icons\icon48.png", @"extensao-ytmusic\icons\icon128.png",
         };
 

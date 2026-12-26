@@ -40,8 +40,8 @@ YOUTUBE MUSIC (OPCIONAL)
 ------------------------
 1. No Chrome, abra chrome://extensions (no Edge, edge://extensions).
 2. Ligue o "Modo do desenvolvedor".
-3. Clique em "Carregar sem compactação" e escolha a pasta extensao-ytmusic.
-   Para achá-la: janela do NexoPC > Como usar > Abrir pasta da extensão.
+3. Clique em "Carregar sem compactação". Na janela do NexoPC, aba
+   "Como usar", clique em "Copiar pasta da extensão". Cole com Ctrl+V e confirme.
 4. Abra music.youtube.com no mesmo navegador e entre na sua conta.
 
 
@@ -110,8 +110,8 @@ YOUTUBE MUSIC (OPTIONAL)
 ------------------------
 1. In Chrome, open chrome://extensions (in Edge, edge://extensions).
 2. Turn on "Developer mode".
-3. Click "Load unpacked" and choose the extensao-ytmusic folder.
-   To find it: NexoPC window > How to use > Open extension folder.
+3. Click "Load unpacked". In the NexoPC window, "How to use" tab, click
+   "Copy extension folder". Paste with Ctrl+V and confirm.
 4. Open music.youtube.com in the same browser and sign in.
 
 

@@ -10,7 +10,7 @@ $dist = Join-Path $PSScriptRoot "dist"
 $obj = Join-Path $PSScriptRoot "dist\obj"
 New-Item -ItemType Directory -Force $obj | Out-Null
 # Extensão do YouTube Music: lista fechada, para o config.js (senha deste PC) nunca ir no instalador.
-$extArgs = @("manifest.json", "background.js", "content.js", "page.js", "COMO INSTALAR.txt", "icons/icon16.png", "icons/icon48.png", "icons/icon128.png") |
+$extArgs = @("manifest.json", "background.js", "content.js", "page.js", "pasta-errada.html", "COMO INSTALAR.txt", "icons/icon16.png", "icons/icon48.png", "icons/icon128.png") |
   ForEach-Object { "/resource:extensao-ytmusic\$($_.Replace('/', '\')),extensao-ytmusic/$_" }
 
 function Csc([string[]]$a) { & "$FW\csc.exe" /nologo /optimize+ @a; if ($LASTEXITCODE -ne 0) { throw "Falha na compilação" } }

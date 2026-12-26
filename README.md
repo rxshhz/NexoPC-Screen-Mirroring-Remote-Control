@@ -101,9 +101,10 @@ números mostrado na mesma aba.
 
 ## YouTube Music
 
-A aba YT Music precisa da extensão da pasta `extensao-ytmusic`, que o instalador copia para a pasta do app.
-Em `chrome://extensions` (ou `edge://extensions`), ligue o modo do desenvolvedor, escolha **Carregar sem
-compactação** e aponte para essa pasta. O passo a passo está no manual e em
+A aba YT Music precisa de uma extensão, que o instalador já deixa pronta no PC.
+Na janela do NexoPC, aba **Como usar**, clique em **Copiar pasta da extensão**. Em `chrome://extensions`
+(ou `edge://extensions`), ligue o modo do desenvolvedor, escolha **Carregar sem compactação**, cole com
+Ctrl+V e confirme. Use sempre a pasta instalada: a deste repositório não tem a senha do seu PC. O passo a passo está no manual e em
 [COMO INSTALAR.txt](extensao-ytmusic/COMO%20INSTALAR.txt).
 
 A senha que liga a extensão ao app fica em `config.js`. Ela é criada em cada PC e **não faz parte do

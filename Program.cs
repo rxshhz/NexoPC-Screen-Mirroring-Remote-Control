@@ -62,7 +62,7 @@ namespace NexoPC
                 }
                 Settings.Load();
                 Settings.PairKey = new string('0', 32); // a chave de verdade não sai na imagem
-                if (Array.IndexOf(args, "en") >= 0) L.En = true;
+                if (Array.IndexOf(args, "en") >= 0) L.En = true; else if (Array.IndexOf(args, "pt") >= 0) L.En = false;
                 using (var w = new AppWindow(delegate { }, delegate { })) w.Preview(int.Parse(args[1]), args[2]);
                 return;
             }

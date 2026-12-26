@@ -4,13 +4,20 @@
 // tocar) e os repassa para cá por uma conexão local (só neste PC, com senha). Aqui eles são
 // entregues à aba do YouTube Music, que faz o pedido com o login que já está no navegador.
 // O login nunca sai do Chrome: só a resposta (listas de músicas) volta para o app.
-importScripts('config.js');
+// A pasta instalada junto com o app tem o config.js; a do código-fonte (GitHub) não tem. Sem ele a
+// extensão não liga em nada: em vez de falhar calada, abre uma página que mostra a pasta certa.
+try { importScripts('config.js'); } catch (e) {}
+const READY = typeof PR_TOKEN !== 'undefined' && !!PR_TOKEN;
+if (!READY) {
+  chrome.runtime.onInstalled.addListener(() => chrome.tabs.create({ url: 'pasta-errada.html' }));
+}
 
-const SERVER = 'ws://127.0.0.1:' + PR_PORT + '/ext?token=' + encodeURIComponent(PR_TOKEN);
+const SERVER = READY ? 'ws://127.0.0.1:' + PR_PORT + '/ext?token=' + encodeURIComponent(PR_TOKEN) : '';
 const YTM = 'https://music.youtube.com/*';
 let ws = null, retries = 0, retryTimer = 0;
 
 function connect() {
+  if (!READY) return;
   if (ws && ws.readyState <= 2) return; // fechando: o onclose dela agenda a próxima
   clearTimeout(retryTimer);
   try { ws = new WebSocket(SERVER); } catch (e) { scheduleRetry(); return; }

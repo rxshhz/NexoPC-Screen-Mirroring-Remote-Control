@@ -854,17 +854,17 @@ namespace NexoPC
 
             string folder = Path.Combine(Path.GetDirectoryName(Application.ExecutablePath), "extensao-ytmusic");
             bool has = File.Exists(Path.Combine(folder, "manifest.json"));
-            var copy = new Btn(L.S("Copiar chrome://extensions", "Copy chrome://extensions"));
+            var copy = new Btn(L.S("1. Copiar endereço", "1. Copy address"));
             copy.Click += delegate { Copy("chrome://extensions"); };
-            var open = new Btn(L.S("Abrir pasta da extensão", "Open extension folder")) { Enabled = has };
-            open.Click += delegate { try { Process.Start("explorer.exe", "\"" + folder + "\""); } catch { } };
+            var copyFolder = new Btn(L.S("2. Copiar pasta da extensão", "2. Copy extension folder")) { Enabled = has };
+            copyFolder.Click += delegate { Copy(folder); };
             HelpStep(p, ref y, "3", L.S("YouTube Music no celular (opcional)", "YouTube Music on the phone (optional)"),
                 L.S("Para buscar e escolher músicas pelo celular, instale a extensão no Chrome deste PC (no Edge, use edge://extensions):\n", "To search and pick songs from the phone, install the extension in Chrome on this PC (in Edge, use edge://extensions):\n") +
-                L.S("1. Copie chrome://extensions, cole na barra de endereço do Chrome e aperte Enter.\n", "1. Copy chrome://extensions, paste it in the Chrome address bar and press Enter.\n") +
-                L.S("2. Ligue o “Modo do desenvolvedor”, no canto superior direito.\n", "2. Turn on “Developer mode”, in the top right corner.\n") +
-                L.S("3. Clique em “Carregar sem compactação” e escolha a pasta extensao-ytmusic.\n", "3. Click “Load unpacked” and choose the extensao-ytmusic folder.\n") +
-                L.S("4. Abra music.youtube.com no Chrome e entre na sua conta.", "4. Open music.youtube.com in Chrome and sign in."),
-                has ? null : L.S("A pasta da extensão não está junto do app neste PC. Instale o NexoPC de novo pelo instalador para recebê-la.", "The extension folder is not next to the app on this PC. Run the NexoPC installer again to get it."), copy, open);
+                L.S("1. Clique em “1. Copiar endereço”, cole na barra de endereço do Chrome e aperte Enter.\n", "1. Click “1. Copy address”, paste it in the Chrome address bar and press Enter.\n") +
+                L.S("2. Ligue o “Modo do desenvolvedor”, no canto superior direito da página.\n", "2. Turn on “Developer mode”, in the top right corner of the page.\n") +
+                L.S("3. Clique em “2. Copiar pasta da extensão”. No Chrome, clique em “Carregar sem compactação”, cole com Ctrl+V e clique em “Selecionar pasta”.\n", "3. Click “2. Copy extension folder”. In Chrome, click “Load unpacked”, paste with Ctrl+V and click “Select Folder”.\n") +
+                L.S("4. Abra music.youtube.com no Chrome e entre na sua conta. Se já estava aberto, aperte F5.", "4. Open music.youtube.com in Chrome and sign in. If it was already open, press F5."),
+                has ? null : L.S("A pasta da extensão não está junto do app neste PC. Instale o NexoPC de novo pelo instalador para recebê-la.", "The extension folder is not next to the app on this PC. Run the NexoPC installer again to get it."), copy, copyFolder);
 
             HelpStep(p, ref y, "4", L.S("Use fora de casa (opcional)", "Use it away from home (optional)"),
                 L.S("Com o Tailscale, o celular alcança este PC pelo 4G ou por outro Wi-Fi:\n", "With Tailscale, the phone reaches this PC over 4G or another Wi-Fi:\n") +

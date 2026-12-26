@@ -1177,6 +1177,8 @@
   .audio-sheet .audio-state { margin: 0 6px 8px; font-size: 13px; color: var(--muted); }
   .audio-sec { margin: 10px 10px 2px; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
   .audio-sheet .ytm-act { padding: 10px; }
+  .audio-sheet { max-height: calc(100% - env(safe-area-inset-top) - 12px); overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  @media (max-height: 600px) { .audio-sheet .ytm-act { padding: 6px 10px; } .audio-sec { margin-top: 6px; } }
   .ytm-act .act-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
   .ytm-act .act-text b { font-weight: 600; }
   .ytm-act .act-text small { font-size: 12.5px; font-weight: 500; color: var(--muted); line-height: 1.3; }
@@ -1222,6 +1224,75 @@
     #view-screen .screen-side { flex: 1 0 auto; }
   }
   .kb-field { flex-shrink: 0; }
+
+  /* Safari do iPhone com a barra de endereço à mostra: sobram ~690 px (~550 nos menores). As medidas
+     encolhem por etapas para as abas Player, Tela e Mouse caberem sem rolar. */
+  @media (orientation: portrait) and (max-height: 810px) {
+    html.iphone .view { padding-top: calc(env(safe-area-inset-top) + 57px); }
+    html.iphone #view-player, html.iphone #view-screen, html.iphone #view-mouse { gap: 8px; }
+    html.iphone #view-player > .card { padding: 12px 16px; }
+    html.iphone #view-player > .now-card { padding: 12px 16px 6px; }
+    html.iphone #view-player .vol-value { font-size: 34px; }
+    html.iphone #view-player input[type=range] { height: 34px; margin: 2px 0 6px; }
+    html.iphone #view-player #volumeCard .btn { height: 44px; }
+    html.iphone #view-player .now-top .now-art { width: 76px; height: 76px; }
+    html.iphone #view-player .now-ctl { padding: 4px 8px; }
+    html.iphone #view-player .now-ctl .round { width: 56px; height: 56px; }
+    html.iphone #view-player .now-ctl .round.big { width: 72px; height: 72px; }
+    html.iphone #view-player .btn.danger, html.iphone #view-player #displayOffBtn { height: 50px; }
+    html.iphone #displayOffBtn { margin-top: 8px; }
+    html.iphone .hint-off { margin-top: 6px; font-size: 11px; }
+    html.iphone .app.chip-on .hint-off { display: none; }
+    html.iphone #view-screen .card { padding: 10px 14px; }
+    html.iphone #view-screen .card-head { margin-bottom: 8px; }
+    html.iphone .screen-side .kb-field { height: 42px; margin-bottom: 8px; }
+    html.iphone .pad-small { min-height: 64px; margin-bottom: 8px; }
+    html.iphone #view-screen .clicks .btn { height: 42px; }
+    html.iphone #view-mouse .pad { min-height: 50px; }
+  }
+  @media (orientation: portrait) and (max-height: 680px) {
+    html.iphone .hint-off { display: none; }
+    html.iphone .pad-small { min-height: 44px; }
+    html.iphone #view-player > .card { padding: 10px 16px; }
+    html.iphone .app.chip-on #view-player > .card { padding: 7px 16px; }
+    html.iphone .app.chip-on #view-player .now-ctl { padding: 0 8px 2px; }
+    html.iphone .app.chip-on #view-player .now-ctl .round.big { width: 60px; height: 60px; }
+    html.iphone .app.chip-on #view-player .btn.danger, html.iphone .app.chip-on #view-player #displayOffBtn { height: 44px; }
+  }
+  /* Com o aviso de áudio flutuando acima da barra, a própria imagem da tela faz o papel do touchpad. */
+  @media (orientation: portrait) and (max-height: 720px) {
+    html.iphone .app.chip-on .pad-small { display: none; }
+  }
+  @media (orientation: portrait) and (max-height: 600px) {
+    html.iphone header { padding: 6px 16px; }
+    html.iphone .view { padding-top: calc(env(safe-area-inset-top) + 46px); }
+    html.iphone #view-player, html.iphone #view-screen, html.iphone #view-mouse { gap: 6px; }
+    html.iphone #view-player > .card { padding: 8px 14px; }
+    html.iphone #view-player > .now-card { padding: 8px 14px 2px; }
+    html.iphone #view-player .vol-value { font-size: 26px; }
+    html.iphone #view-player input[type=range] { height: 28px; margin: 0 0 4px; }
+    html.iphone #view-player #volumeCard .btn { height: 38px; }
+    html.iphone #view-player .now-top .now-art { width: 60px; height: 60px; }
+    html.iphone #view-player .now-ctl { padding: 0 8px 4px; }
+    html.iphone #view-player .now-ctl .round { width: 44px; height: 44px; }
+    html.iphone #view-player .now-ctl .round.big { width: 54px; height: 54px; }
+    html.iphone #view-player .btn.danger, html.iphone #view-player #displayOffBtn { height: 40px; }
+    html.iphone #displayOffBtn { margin-top: 6px; }
+    /* A própria imagem da tela já serve de touchpad: aqui ele daria lugar à rolagem. */
+    html.iphone #view-screen .pad-small { display: none; }
+    html.iphone #view-screen .screen-side { flex: none; }
+    html.iphone #view-screen .card { padding: 8px 12px; }
+    html.iphone #view-screen .card-head { margin-bottom: 5px; }
+    html.iphone #view-screen .clicks .btn { height: 38px; }
+    html.iphone #view-mouse .card { padding: 10px 14px; }
+    html.iphone #view-mouse .kb-field { height: 42px; margin-bottom: 8px; }
+    html.iphone #view-mouse .pad { margin-bottom: 8px; }
+    html.iphone #view-mouse .clicks .btn { height: 42px; }
+    html.iphone .app.chip-on #view-player .now-top .now-art { width: 50px; height: 50px; }
+    html.iphone .app.chip-on #view-player > .card { padding: 5px 14px; }
+    html.iphone .app.chip-on #view-player .btn.danger, html.iphone .app.chip-on #view-player #displayOffBtn { height: 36px; }
+    html.iphone .app.chip-on #view-screen .kb-field { display: none; }
+  }
 
   /* Chrome do Android: uma lista do tamanho exato da tela é tratada como a própria página, e rolar
      esconde/mostra a barra de endereço; a altura mudava no meio do gesto e a barra de abas subia e
@@ -1399,6 +1470,7 @@
   .help-body iframe { display: block; width: 100%; height: 100%; border: 0; }
 </style>
 <script>
+  if (/iPhone|iPod/.test(navigator.userAgent)) document.documentElement.classList.add('iphone');
   // Antes de desenhar: no Samsung Internet vale sempre o tema escuro (ele diz "claro" ao site e
   // depois escurece a página por cima, misturando os dois).
   if (/SamsungBrowser/i.test(navigator.userAgent)) (function () {
@@ -1805,14 +1877,14 @@
   </div>
 </div>
 
-<!-- Opções do áudio do PC (segure o botão Áudio) -->
+<!-- Opções do áudio do PC (abre ao tocar no botão Áudio) -->
 <div class="overlay" id="audioSheet">
   <div class="sheet ytm-sheet audio-sheet" role="dialog" aria-label="Opções do áudio do PC">
     <h2>Áudio do PC</h2>
     <div class="audio-state" id="audioSheetState">Desligado</div>
-    <button class="ytm-act" id="audioActOnly" type="button" role="menuitemcheckbox">
-      <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-9 9v7a2 2 0 0 0 2 2h2v-8H5v-1a7 7 0 0 1 14 0v1h-2v8h2a2 2 0 0 0 2-2v-7a9 9 0 0 0-9-9z"/></svg>
-      <span class="act-text"><b>Ouvir só o áudio (sem tela)</b><small>Toca já; a transmissão da tela fica parada</small></span><i class="chk">✓</i>
+    <button class="ytm-act danger" id="audioActOff" type="button" hidden>
+      <svg viewBox="0 0 24 24"><path d="M13 3h-2v10h2V3zm4.83 2.17-1.42 1.42A6.92 6.92 0 0 1 19 12a7 7 0 1 1-11.41-5.42L6.17 5.17A8.93 8.93 0 0 0 3 12a9 9 0 0 0 18 0c0-2.74-1.23-5.18-3.17-6.83z"/></svg>
+      <span class="act-text"><b>Desligar o áudio</b></span>
     </button>
     <div class="audio-sec">Qualidade do áudio</div>
     <button class="ytm-act" data-aq="std" type="button" role="menuitemradio">
@@ -1827,14 +1899,14 @@
       <svg viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
       <span class="act-text"><b id="audioQMaxLabel">Máxima — taxa nativa do PC</b><small>Sem cortes, com ~1–2 s de atraso · Wi-Fi 5 GHz</small></span><i class="chk">✓</i>
     </button>
+    <button class="ytm-act" id="audioActOnly" type="button" role="menuitemcheckbox">
+      <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-9 9v7a2 2 0 0 0 2 2h2v-8H5v-1a7 7 0 0 1 14 0v1h-2v8h2a2 2 0 0 0 2-2v-7a9 9 0 0 0-9-9z"/></svg>
+      <span class="act-text"><b>Ouvir só o áudio (sem tela)</b><small>Toca já; a transmissão da tela fica parada</small></span><i class="chk">✓</i>
+    </button>
     <div class="audio-sec">Segundo plano</div>
     <button class="ytm-act" id="audioActBg" type="button" role="menuitemcheckbox">
       <svg viewBox="0 0 24 24"><path d="M18 8h-1V6A5 5 0 0 0 7 6v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zm-6 9a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm3.1-9H8.9V6a3.1 3.1 0 0 1 6.2 0v2z"/></svg>
       <span class="act-text"><b>Continuar com a tela bloqueada</b><small>Desligado, o som para ao bloquear o celular ou sair do app</small></span><i class="chk">✓</i>
-    </button>
-    <button class="ytm-act danger" id="audioActOff" type="button" hidden>
-      <svg viewBox="0 0 24 24"><path d="M13 3h-2v10h2V3zm4.83 2.17-1.42 1.42A6.92 6.92 0 0 1 19 12a7 7 0 1 1-11.41-5.42L6.17 5.17A8.93 8.93 0 0 0 3 12a9 9 0 0 0 18 0c0-2.74-1.23-5.18-3.17-6.83z"/></svg>
-      <span class="act-text"><b>Desligar o áudio</b></span>
     </button>
   </div>
 </div>
@@ -2119,7 +2191,10 @@
     'pausado pelo player do celular': 'paused by the phone\'s player',
     'parado pelo player do celular': 'stopped by the phone\'s player',
     'tocou em Áudio': 'tapped Audio',
-    'Tocando o áudio do PC (sem tela)\nsegure o botão para mais opções': 'Playing PC audio (no screen)\nhold the button for more options',
+    'Tocando o áudio do PC\n': 'Playing PC audio\n',
+    'Escolha a qualidade para começar a ouvir': 'Choose a quality to start listening',
+    'Opções do áudio do PC, ligado': 'PC audio options, on',
+    'Opções do áudio do PC, desligado': 'PC audio options, off',
     'escolheu ouvir só o áudio': 'chose audio only',
     'Tocando só o áudio do PC\na tela fica parada': 'Playing PC audio only\nthe screen stays off',
     'Alta — 48 kHz sem perdas': 'High — 48 kHz lossless',
@@ -2127,9 +2202,6 @@
     'Padrão — 192 kB/s': 'Standard — 192 kB/s',
     'Qualidade do áudio: ': 'Audio quality: ',
     'Qualidade do áudio:\n': 'Audio quality:\n',
-    'Desligar áudio do PC': 'Turn off PC audio',
-    'Ligar áudio do PC': 'Turn on PC audio',
-    ' (segure para opções)': ' (hold for options)',
     ' falha': ' dropout',
     'Tocando só o áudio do PC': 'Playing PC audio only',
     'Mostrar a tela também': 'Show the screen too',
@@ -4977,12 +5049,15 @@
     audioUi();
   }
 
-  // Toque normal: liga (toca na hora, com ou sem tela) ou desliga.
-  function audioToggle() {
+  // Escolha no menu: desligado, liga já nessa qualidade (com ou sem tela); ligado, troca a qualidade.
+  function audioPickQ(q) {
     if (Date.now() - audioTapAt < 400) return; // toque duplo sem querer: vale só o primeiro
     audioTapAt = Date.now();
-    if (audioActive) { setAudioPref(false); audioStop(J('tocou em Áudio')); return; }
-    if (audioBegin() && !screenOn) toast(T('Tocando o áudio do PC (sem tela)\nsegure o botão para mais opções'), 3000);
+    if (audioActive) { audioSetQ(q); return; }
+    if (AUDIO_Q_LIST.indexOf(q) >= 0) { audioQ = q; store('audioQ', q); }
+    if (!audioBegin()) return;
+    audioSheetClose();
+    toast(T('Tocando o áudio do PC\n') + bi(audioQLabel(audioQ)), 2200);
   }
   // "Ouvir só o áudio": para a tela (se estiver ligada) e toca só o som.
   function audioOnlyStart() {
@@ -5040,7 +5115,7 @@
       if (!b) return;
       b.classList.toggle('on', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      b.setAttribute('aria-label', (audioActive ? T('Desligar áudio do PC') : T('Ligar áudio do PC')) + T(' (segure para opções)'));
+      b.setAttribute('aria-label', audioActive ? T('Opções do áudio do PC, ligado') : T('Opções do áudio do PC, desligado'));
     });
   }
   // Só áudio: consumo no mesmo formato da tela ("1,5 MB/s · 23,4 MB"). Com a tela ligada
@@ -5123,7 +5198,8 @@
       b.classList.toggle('checked', on);
       b.setAttribute('aria-checked', on ? 'true' : 'false');
     });
-    var st = !audioActive ? T('Desligado') : only ? T('Tocando só o áudio') : T('Tocando junto com a tela');
+    $('audioActOnly').hidden = !screenOn; // sem a tela, escolher a qualidade já toca só o som
+    var st = !audioActive ? T('Escolha a qualidade para começar a ouvir') : only ? T('Tocando só o áudio') : T('Tocando junto com a tela');
     if (audioActive && audioStat && audioStat.state === 'playing') st += ' · buffer ' + Math.round(audioStat.ms) + ' ms';
     $('audioSheetState').textContent = st;
   }
@@ -5135,39 +5211,15 @@
   }
   function audioSheetClose() { $('audioSheet').classList.remove('show'); }
 
-  // Toque curto = liga/desliga; segurar ~450 ms = abre o menu (cancela se o dedo andar > 10 px).
-  function audioLongPress(btn) {
-    var timer = 0, sx = 0, sy = 0, fired = false;
-    function cancel() { clearTimeout(timer); timer = 0; }
-    btn.addEventListener('pointerdown', function (e) {
-      fired = false;
-      sx = e.clientX; sy = e.clientY;
-      cancel();
-      timer = setTimeout(function () {
-        timer = 0;
-        fired = true;
-        try { if (navigator.vibrate) navigator.vibrate(12); } catch (er) {}
-        audioSheetOpen();
-      }, 450);
-    });
-    btn.addEventListener('pointermove', function (e) {
-      var dx = e.clientX - sx, dy = e.clientY - sy;
-      if (timer && dx * dx + dy * dy > 100) cancel();
-    });
-    btn.addEventListener('pointerup', cancel);
-    btn.addEventListener('pointercancel', cancel);
-    btn.addEventListener('contextmenu', function (e) { e.preventDefault(); });
-    btn.addEventListener('click', function (e) {
-      if (fired) { fired = false; e.preventDefault(); e.stopPropagation(); return; }
-      audioToggle();
-    });
-  }
-  audioLongPress($('audioBtn'));
-  audioLongPress($('fsAudio'));
+  // Um toque em Áudio abre o menu com as qualidades; o som começa ao escolher uma delas.
+  [$('audioBtn'), $('fsAudio')].forEach(function (b) {
+    b.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    b.addEventListener('click', audioSheetOpen);
+  });
 
   $('audioActOnly').addEventListener('click', function () { audioSheetClose(); audioOnlyStart(); });
   Array.prototype.forEach.call(document.querySelectorAll('#audioSheet [data-aq]'), function (b) {
-    b.addEventListener('click', function () { audioSetQ(b.getAttribute('data-aq')); });
+    b.addEventListener('click', function () { audioPickQ(b.getAttribute('data-aq')); });
   });
   $('audioActBg').addEventListener('click', function () { audioSetBg(!audioBg); });
   $('audioActOff').addEventListener('click', function () { audioSheetClose(); setAudioPref(false); audioStop(J('desligou pelo menu')); });
