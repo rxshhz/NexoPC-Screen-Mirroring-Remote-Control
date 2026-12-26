@@ -1,5 +1,9 @@
 # Mudanças
 
+## 1.1.1
+
+- No Android (Chrome e Samsung Internet), as abas Player, Tela e Mouse também cabem na tela sem rolar.
+
 ## 1.1.0
 
 Primeira versão pública.

@@ -1225,73 +1225,76 @@
   }
   .kb-field { flex-shrink: 0; }
 
-  /* Safari do iPhone com a barra de endereço à mostra: sobram ~690 px (~550 nos menores). As medidas
+  /* Navegador do celular com as barras à mostra (Safari, Chrome, Samsung Internet): sobram ~690 px (~550 nos menores). As medidas
      encolhem por etapas para as abas Player, Tela e Mouse caberem sem rolar. */
-  @media (orientation: portrait) and (max-height: 810px) {
-    html.iphone .view { padding-top: calc(env(safe-area-inset-top) + 57px); }
-    html.iphone #view-player, html.iphone #view-screen, html.iphone #view-mouse { gap: 8px; }
-    html.iphone #view-player > .card { padding: 12px 16px; }
-    html.iphone #view-player > .now-card { padding: 12px 16px 6px; }
-    html.iphone #view-player .vol-value { font-size: 34px; }
-    html.iphone #view-player input[type=range] { height: 34px; margin: 2px 0 6px; }
-    html.iphone #view-player #volumeCard .btn { height: 44px; }
-    html.iphone #view-player .now-top .now-art { width: 76px; height: 76px; }
-    html.iphone #view-player .now-ctl { padding: 4px 8px; }
-    html.iphone #view-player .now-ctl .round { width: 56px; height: 56px; }
-    html.iphone #view-player .now-ctl .round.big { width: 72px; height: 72px; }
-    html.iphone #view-player .btn.danger, html.iphone #view-player #displayOffBtn { height: 50px; }
-    html.iphone #displayOffBtn { margin-top: 8px; }
-    html.iphone .hint-off { margin-top: 6px; font-size: 11px; }
-    html.iphone .app.chip-on .hint-off { display: none; }
-    html.iphone #view-screen .card { padding: 10px 14px; }
-    html.iphone #view-screen .card-head { margin-bottom: 8px; }
-    html.iphone .screen-side .kb-field { height: 42px; margin-bottom: 8px; }
-    html.iphone .pad-small { min-height: 64px; margin-bottom: 8px; }
-    html.iphone #view-screen .clicks .btn { height: 42px; }
-    html.iphone #view-mouse .pad { min-height: 50px; }
+  @media (orientation: portrait) and (max-width: 600px) and (max-height: 840px) {
+    html.phone .view { padding-top: calc(env(safe-area-inset-top) + 57px); }
+    html.phone #view-player, html.phone #view-screen, html.phone #view-mouse { gap: 8px; }
+    html.phone #view-player > .card { padding: 12px 16px; }
+    html.phone #view-player > .now-card { padding: 12px 16px 6px; }
+    html.phone #view-player .vol-value { font-size: 34px; }
+    html.phone #view-player input[type=range] { height: 34px; margin: 2px 0 6px; }
+    html.phone #view-player #volumeCard .btn { height: 44px; }
+    html.phone #view-player .now-top .now-art { width: 76px; height: 76px; }
+    html.phone #view-player .now-ctl { padding: 4px 8px; }
+    html.phone #view-player .now-ctl .round { width: 56px; height: 56px; }
+    html.phone #view-player .now-ctl .round.big { width: 72px; height: 72px; }
+    html.phone #view-player .btn.danger, html.phone #view-player #displayOffBtn { height: 50px; }
+    html.phone #displayOffBtn { margin-top: 8px; }
+    html.phone .hint-off { margin-top: 6px; font-size: 11px; }
+    html.phone .app.chip-on .hint-off { display: none; }
+    html.phone #view-screen .card { padding: 10px 14px; }
+    html.phone #view-screen .card-head { margin-bottom: 8px; }
+    html.phone .screen-side .kb-field { height: 42px; margin-bottom: 8px; }
+    html.phone .pad-small { min-height: 64px; margin-bottom: 8px; }
+    html.phone #view-screen .clicks .btn { height: 42px; }
+    html.phone #view-mouse .pad { min-height: 50px; }
   }
-  @media (orientation: portrait) and (max-height: 680px) {
-    html.iphone .hint-off { display: none; }
-    html.iphone .pad-small { min-height: 44px; }
-    html.iphone #view-player > .card { padding: 10px 16px; }
-    html.iphone .app.chip-on #view-player > .card { padding: 7px 16px; }
-    html.iphone .app.chip-on #view-player .now-ctl { padding: 0 8px 2px; }
-    html.iphone .app.chip-on #view-player .now-ctl .round.big { width: 60px; height: 60px; }
-    html.iphone .app.chip-on #view-player .btn.danger, html.iphone .app.chip-on #view-player #displayOffBtn { height: 44px; }
+  @media (orientation: portrait) and (max-width: 600px) and (max-height: 680px) {
+    html.phone .hint-off { display: none; }
+    html.phone .pad-small { min-height: 44px; }
+    html.phone #view-player > .card { padding: 9px 16px; }
+    html.phone .app.chip-on #view-player > .card { padding: 7px 16px; }
+    html.phone .app.chip-on #view-player .now-ctl { padding: 0 8px 2px; }
+    html.phone .app.chip-on #view-player .now-ctl .round.big { width: 60px; height: 60px; }
+    html.phone .app.chip-on #view-player .btn.danger, html.phone .app.chip-on #view-player #displayOffBtn { height: 44px; }
   }
   /* Com o aviso de áudio flutuando acima da barra, a própria imagem da tela faz o papel do touchpad. */
-  @media (orientation: portrait) and (max-height: 720px) {
-    html.iphone .app.chip-on .pad-small { display: none; }
+  @media (orientation: portrait) and (max-width: 600px) and (max-height: 720px) {
+    html.phone .app.chip-on .pad-small { display: none; }
   }
-  @media (orientation: portrait) and (max-height: 600px) {
-    html.iphone header { padding: 6px 16px; }
-    html.iphone .view { padding-top: calc(env(safe-area-inset-top) + 46px); }
-    html.iphone #view-player, html.iphone #view-screen, html.iphone #view-mouse { gap: 6px; }
-    html.iphone #view-player > .card { padding: 8px 14px; }
-    html.iphone #view-player > .now-card { padding: 8px 14px 2px; }
-    html.iphone #view-player .vol-value { font-size: 26px; }
-    html.iphone #view-player input[type=range] { height: 28px; margin: 0 0 4px; }
-    html.iphone #view-player #volumeCard .btn { height: 38px; }
-    html.iphone #view-player .now-top .now-art { width: 60px; height: 60px; }
-    html.iphone #view-player .now-ctl { padding: 0 8px 4px; }
-    html.iphone #view-player .now-ctl .round { width: 44px; height: 44px; }
-    html.iphone #view-player .now-ctl .round.big { width: 54px; height: 54px; }
-    html.iphone #view-player .btn.danger, html.iphone #view-player #displayOffBtn { height: 40px; }
-    html.iphone #displayOffBtn { margin-top: 6px; }
+  @media (orientation: portrait) and (max-width: 600px) and (min-height: 681px) and (max-height: 720px) {
+    html.phone .app.chip-on #view-player > .card { padding-top: 9px; padding-bottom: 9px; }
+  }
+  @media (orientation: portrait) and (max-width: 600px) and (max-height: 600px) {
+    html.phone header { padding: 6px 16px; }
+    html.phone .view { padding-top: calc(env(safe-area-inset-top) + 46px); }
+    html.phone #view-player, html.phone #view-screen, html.phone #view-mouse { gap: 6px; }
+    html.phone #view-player > .card { padding: 8px 14px; }
+    html.phone #view-player > .now-card { padding: 8px 14px 2px; }
+    html.phone #view-player .vol-value { font-size: 26px; }
+    html.phone #view-player input[type=range] { height: 28px; margin: 0 0 4px; }
+    html.phone #view-player #volumeCard .btn { height: 38px; }
+    html.phone #view-player .now-top .now-art { width: 60px; height: 60px; }
+    html.phone #view-player .now-ctl { padding: 0 8px 4px; }
+    html.phone #view-player .now-ctl .round { width: 44px; height: 44px; }
+    html.phone #view-player .now-ctl .round.big { width: 54px; height: 54px; }
+    html.phone #view-player .btn.danger, html.phone #view-player #displayOffBtn { height: 40px; }
+    html.phone #displayOffBtn { margin-top: 6px; }
     /* A própria imagem da tela já serve de touchpad: aqui ele daria lugar à rolagem. */
-    html.iphone #view-screen .pad-small { display: none; }
-    html.iphone #view-screen .screen-side { flex: none; }
-    html.iphone #view-screen .card { padding: 8px 12px; }
-    html.iphone #view-screen .card-head { margin-bottom: 5px; }
-    html.iphone #view-screen .clicks .btn { height: 38px; }
-    html.iphone #view-mouse .card { padding: 10px 14px; }
-    html.iphone #view-mouse .kb-field { height: 42px; margin-bottom: 8px; }
-    html.iphone #view-mouse .pad { margin-bottom: 8px; }
-    html.iphone #view-mouse .clicks .btn { height: 42px; }
-    html.iphone .app.chip-on #view-player .now-top .now-art { width: 50px; height: 50px; }
-    html.iphone .app.chip-on #view-player > .card { padding: 5px 14px; }
-    html.iphone .app.chip-on #view-player .btn.danger, html.iphone .app.chip-on #view-player #displayOffBtn { height: 36px; }
-    html.iphone .app.chip-on #view-screen .kb-field { display: none; }
+    html.phone #view-screen .pad-small { display: none; }
+    html.phone #view-screen .screen-side { flex: none; }
+    html.phone #view-screen .card { padding: 8px 12px; }
+    html.phone #view-screen .card-head { margin-bottom: 5px; }
+    html.phone #view-screen .clicks .btn { height: 38px; }
+    html.phone #view-mouse .card { padding: 10px 14px; }
+    html.phone #view-mouse .kb-field { height: 42px; margin-bottom: 8px; }
+    html.phone #view-mouse .pad { margin-bottom: 8px; }
+    html.phone #view-mouse .clicks .btn { height: 42px; }
+    html.phone .app.chip-on #view-player .now-top .now-art { width: 50px; height: 50px; }
+    html.phone .app.chip-on #view-player > .card { padding: 5px 14px; }
+    html.phone .app.chip-on #view-player .btn.danger, html.phone .app.chip-on #view-player #displayOffBtn { height: 34px; }
+    html.phone .app.chip-on #view-screen .kb-field { display: none; }
   }
 
   /* Chrome do Android: uma lista do tamanho exato da tela é tratada como a própria página, e rolar
@@ -1470,7 +1473,7 @@
   .help-body iframe { display: block; width: 100%; height: 100%; border: 0; }
 </style>
 <script>
-  if (/iPhone|iPod/.test(navigator.userAgent)) document.documentElement.classList.add('iphone');
+  if (/iPhone|iPod|Android/.test(navigator.userAgent)) document.documentElement.classList.add('phone');
   // Antes de desenhar: no Samsung Internet vale sempre o tema escuro (ele diz "claro" ao site e
   // depois escurece a página por cima, misturando os dois).
   if (/SamsungBrowser/i.test(navigator.userAgent)) (function () {

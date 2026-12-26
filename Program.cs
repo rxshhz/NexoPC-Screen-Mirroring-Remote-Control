@@ -29,7 +29,7 @@ namespace NexoPC
     static class Program
     {
         public const int Port = 8765;
-        public const string Version = "1.1.0"; // o único lugar da versão (o build a leva para o instalador)
+        public const string Version = "1.1.1"; // o único lugar da versão (o build a leva para o instalador)
 
         [STAThread]
         static void Main(string[] args)
